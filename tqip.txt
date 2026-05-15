@@ -1,0 +1,933 @@
+# Paste your TQ IP questions here (True/False + MCQs) in the same format you sent in chat.
+# This file is loaded automatically by index.html on GitHub Pages and on local hosting.
+Monopoly means that the inventor, once the patent is granted, is able to exclude others from commercially exploiting the invention throughout the life of the patent. * Answer: True 
+
+
+Monopoly means that the inventor, once the patent is granted, cannot exclude others from commercially exploiting the invention throughout the life of the patent. * Answer: False 
+
+
+Accordance to IPRS law, an invention means "a solution to a specific problem in the field of technology." * Answer: False 
+
+
+Accordance to TRIPS agreement, an invention means "a solution to a specific problem in the field of technology." * Answer: True 
+
+
+Novelty means the invention must show some new characteristic that is not known in the body of existing knowledge in its technical field. * Answer: True 
+
+
+Novelty means the invention must show some new characteristic that is known in the body of existing knowledge in its technical field. * Answer: False 
+
+
+The Egyptian law employs the "absolute novelty" standard vis-à-vis "relative novelty" standard. * Answer: True 
+
+
+The Egyptian law employs the "relative novelty" standard vis-à-vis "absolute novelty" standard. * Answer: False 
+
+
+The absolute novelty means that the claim of new technical information must not be a part of the "known knowledge" or the "state of the art." * Answer: True 
+
+
+The absolute novelty means that the claim of new technical information must be a part of the "known knowledge" or the "state of the art." * Answer: False 
+
+
+Prior art refers to "more than information about the invention disclosed by the inventor himself or by someone who has access to it." * Answer: True 
+
+
+Prior art refers to "more than information about the invention undisclosed by the inventor himself or by someone who has access to it." * Answer: False 
+
+
+Inventive Step means the invention must show an inventive step that could not be deduced by a person with average knowledge of the technical field. * Answer: True 
+
+
+Inventive Step means the invention must show an inventive step that could be deduced by a person with average knowledge of the technical field. * Answer: False 
+
+
+Inventive Step means the invention should not be obvious to a person skilled in the art, having regard to any matter forming part of the state of the art. * Answer: True 
+
+
+Inventive Step means the invention should be obvious to a person skilled in the art, having regard to any matter forming part of the state of the art. * Answer: False 
+
+
+Industrial Applicability means the invention must be of practical use, or capable of some kind of industrial application. * Answer: True 
+
+
+Industrial Applicability means the invention must not be of practical use, or capable of some kind of industrial application. * Answer: False 
+
+
+Industrial Applicability means that an invention is to be manufactured or made (if a product) or used (if a process) in any kind of industry, including agriculture. * Answer: True 
+
+
+Industrial Applicability means it must be capable of being carried out in practice, and not being purely theoretical. * Answer: True 
+
+
+Industrial Applicability means it must be capable of being carried out in practice and being purely theoretical. * Answer: False 
+
+
+Under the new IPRs law, public order or morality is a non-patentable subject matter. * Answer: True 
+
+
+Under the new IPRs law, public order or morality is a patentable subject matter. * Answer: False 
+
+
+Under the new IPRs law, scientific discoveries are a non-patentable subject matter. * Answer: True 
+
+
+Under the new IPRs law, scientific discoveries are a patentable subject matter. * Answer: False 
+
+
+Under the new IPRs law, mathematical methods are a non-patentable subject matter. * Answer: True 
+
+
+Under the new IPRs law, mathematical methods are a patentable subject matter. * Answer: False 
+
+
+Under the new IPRs law, programs are a non-patentable subject matter. * Answer: True 
+
+
+Under the new IPRs law, programs are a patentable subject matter. * Answer: False 
+
+
+Under the new IPRs law, diagnostic methods are a non-patentable subject matter. * Answer: True 
+
+
+Under the new IPRs law, diagnostic methods are a patentable subject matter. * Answer: False 
+
+
+Under the new IPRs law, therapeutic methods are a non-patentable subject matter. * Answer: True 
+
+
+Under the new IPRs law, therapeutic methods are a patentable subject matter. * Answer: False 
+
+
+Under the new IPRs law, surgical methods for the treatment of humans or animals are a non-patentable subject matter. * Answer: True 
+
+
+Under the new IPRs law, surgical methods for the treatment of humans or animals are a patentable subject matter. * Answer: False 
+
+
+Under the new IPRs law, plants, animals, and essential biological processes are a non-patentable subject matter. * Answer: True 
+
+
+Under the new IPRs law, plants, animals, and essential biological processes are a patentable subject matter. * Answer: False 
+
+
+Under the new IPRs law, organs, tissues, live cells, natural biological materials, DNA, and genome are a non-patentable subject matter. * Answer: True 
+
+
+Under the new IPRs law, organs, tissues, live cells, natural biological materials, DNA, and genome are patentable subject matter. * Answer: False 
+
+
+A patent application must be submitted by the inventor or his successor in title to the Patent Office. * Answer: True 
+
+
+A patent application may not contain more than one invention. * Answer: True 
+
+
+A patent application may contain more than one invention. * Answer: False 
+
+
+Under the law, a patent application must be accompanied by a detailed description of the invention. * Answer: True 
+
+
+The inventor should have acquired the sources in a legitimate manner, where the invention involves biological materials of plant or animal. * Answer: True 
+
+
+Where the invention relates to micro-organisms, the applicant will disclose the identity of such organisms. * Answer: True 
+
+
+In accordance with the new IPRs law, a patentee is entitled to exclusive rights to exploit the invention by any means. * Answer: True 
+
+
+Patents relating to a product confer on its owner exclusive rights to prevent third parties not having his consent from "making, using, offering for sale, selling, or importing for those purposes that product." * Answer: True 
+
+
+With reference to a process patent, unauthorized third parties are prevented from "using the process, and from using, offering for sale, selling, or importing for these purposes at least the product obtained directly by that process." * Answer: True 
+
+
+Patents relating to a process confer on its owner exclusive rights to prevent third parties not having his consent from "making, using, offering for sale, selling, or importing for those purposes that product." * Answer: False 
+
+
+With reference to a product patent, unauthorized third parties are prevented from "using the process, and from using, offering for sale, selling, or importing for these purposes at least the product obtained directly by that process." * Answer: False 
+
+
+Activities carried out for scientific research purposes shall not be considered infringements of the rights of the patentee. * Answer: True 
+
+
+Activities carried out for scientific research purposes shall be considered infringements of the rights of the patentee. * Answer: False 
+
+
+Prior use exception shall not be considered infringements of the rights of the patentee. * Answer: True 
+
+
+Prior use exception shall be considered infringements of the rights of the patentee. * Answer: False 
+
+
+The indirect use of the production process shall not be considered infringements of the rights of the patentee. * Answer: True 
+
+
+The indirect use of the production process shall be considered infringements of the rights of the patentee. * Answer: False 
+
+
+Use of the invention in means of transport shall not be considered infringements of the rights of the patentee. * Answer: True 
+
+
+Use of the invention in means of transport shall be considered infringements of the rights of the patentee. * Answer: False 
+
+
+Regulatory review exception shall not be considered infringements of the rights of the patentee. * Answer: True 
+
+
+Regulatory review exception shall be considered infringements of the rights of the patentee. * Answer: False 
+
+
+The Doctrine of exhaustion of intellectual property rights shall not be considered infringements of the rights of the patentee. * Answer: True 
+
+
+The Doctrine of exhaustion of intellectual property rights shall be considered infringements of the rights of the patentee. * Answer: False 
+
+
+Prior use of an invention is permitted under the Egyptian law. * Answer: True 
+
+
+Prior use of an invention is not permitted under the Egyptian law. * Answer: False 
+
+
+Egypt's new IPRs law opted for the doctrine of international exhaustion of rights. * Answer: True 
+
+
+Egypt's new IPRs law opted for the doctrine of national exhaustion of rights. * Answer: False 
+
+
+Compulsory licensing is generally defined as: "the authorization given by a judicial or administrative authority to a third party for the use of a patented invention, without the consent of the patentee, on various grounds of general interest." * Answer: True 
+
+
+Compulsory licensing is generally defined as: "the authorization given by a judicial or administrative authority to a third party for the use of a patented invention, with the consent of the patentee, on various grounds of general interest." * Answer: False 
+
+
+Under Egypt's new law, it is allowed for compulsory licenses to be granted for public non-commercial interest purposes. * Answer: True 
+
+
+Under Egypt's new law, it is not allowed for compulsory licenses to be granted for public non-commercial interest purposes. * Answer: False 
+
+
+Under Egypt's new law, it is allowed for compulsory licenses to be granted for supporting the national efforts in sectors of great importance for economic, social and technological development. * Answer: True 
+
+
+Under Egypt's new law, it is not allowed for compulsory licenses to be granted for supporting the national efforts in sectors of great importance for economic, social and technological development. * Answer: False 
+
+
+Under Egypt's new law, it is allowed for compulsory licenses to be granted for confronting emergency cases or conditions of extreme necessity. * Answer: True 
+
+
+Under Egypt's new law, it is not allowed for compulsory licenses to be granted for confronting emergency cases or conditions of extreme necessity. * Answer: False 
+
+
+Under Egypt's new law, it is allowed for compulsory licenses to be granted for circumstances relating either to medicines (quality, quantity, prices), or to patents that are granted for a number of serious illnesses. * Answer: True 
+
+
+Under Egypt's new law, it is not allowed for compulsory licenses to be granted for circumstances relating either to medicines (quality, quantity, prices), or to patents that are granted for a number of serious illnesses. * Answer: False 
+
+
+Under Egypt's new law, it is not allowed for compulsory licenses to be granted for refusal to deal. * Answer: False 
+
+
+Under Egypt's new law, it is allowed for compulsory licenses to be granted for refusal to deal. * Answer: True 
+
+
+Under Egypt's new law, it is allowed for compulsory licenses to be granted for failure to work. * Answer: True 
+
+
+Under Egypt's new law, it is not allowed for compulsory licenses to be granted for failure to work. * Answer: False 
+
+
+The use of the compulsory license shall be limited to the applicant. * Answer: True 
+
+
+The use of the compulsory license shall be unlimited to the applicant. * Answer: False 
+
+
+The party granted the compulsory license shall not be entitled to assign it to a third party. * Answer: True 
+
+
+The party granted the compulsory license is entitled to assign it to a third party. * Answer: False 
+
+
+The party granted the compulsory license is entitled to assign it to a third party as a part of the enterprise. * Answer: True 
+
+
+The party granted the compulsory license shall not be entitled to assign it to a third party, even if it is as a part of the enterprise. * Answer: False 
+
+
+The patent owner has the right to request the termination of the compulsory license before the expiry of its period. * Answer: True 
+
+
+The patent owner has not the right to request the termination of the compulsory license before the expiry of its period. * Answer: False 
+
+
+The period of protection for a patent under Egyptian law is twenty years, effective from the date of filing the application in Egypt. * Answer: True 
+
+
+The period of protection for a patent under Egyptian law is twenty years, effective from the date of grant. * Answer: False 
+
+
+It is allowed under the new IPRs law to expropriate the ownership of a patent. * Answer: True 
+
+
+It is not allowed under the new IPRs law to expropriate the ownership of a patent. * Answer: False 
+
+
+A utility model is granted for “each new technical addition in the building or formation of means, tools, kits or their parts or products, preparation or production methods of the aforesaid and all items that are in current use." * Answer: True 
+
+
+A patent is granted for “each new technical addition in the building or formation of means, tools, kits or their parts or products, preparation or production methods of the aforesaid and all items that are in current use." * Answer: False 
+
+
+The condition of an inventive step is not required in the utility model. * Answer: True 
+
+
+The condition of an inventive step is required in the utility model. * Answer: False 
+
+
+Utility model applicants are entitled to convert their applications to applications for a patent. * Answer: True 
+
+
+Utility model applicants are not entitled to convert their applications to applications for a patent. * Answer: False 
+
+
+Patent applicants have the right to change their applications to those for obtaining utility model protection. * Answer: True 
+
+
+The law provides that the Patent Office may ex officio convert utility model applications to patent applications, if the necessary conditions are satisfied. * Answer: True 
+
+
+The protection term for the utility model is seven years starting from the date on which the application is submitted to Egypt’s Patent Office. * Answer: True 
+
+
+The protection term for the utility model is ten years starting from the date on which the application is submitted to Egypt’s Patent Office. * Answer: False 
+
+
+The protection term for the utility model is not renewable. * Answer: True 
+
+
+The protection term for the utility model is renewable. * Answer: False 
+
+
+An integrated circuit is defined as “a product, in its final form or an intermediate form, in which the elements, at least one of which is an active element, and some or all of the interconnections are integrally formed on a piece of isolating material, and which is aimed at performing a specific electronic function.” * Answer: True 
+
+
+A layout-design is defined as “a product, in its final form or an intermediate form, in which the elements, at least one of which is an active element, and some or all of the interconnections are integrally formed on a piece of isolating material, and which is aimed at performing a specific electronic function.” * Answer: False 
+
+
+The new IPRs law defines layout-designs as “the three dimensional arrangement prepared for an integrated circuit intended for manufacturing.” * Answer: True 
+
+
+The new IPRs law defines an integrated circuit as “the three-dimensional arrangement prepared for an integrated circuit intended for manufacturing.” * Answer: False 
+
+
+A design will be considered “new” if it is the result of its creator’s own intellectual effort. * Answer: True 
+
+
+A design will be considered “new” if it is not part of the general knowledge common among professionals of the relevant industrial art. * Answer: True 
+
+
+A design will be considered “new” if it is a part of the general knowledge common among professionals of the relevant industrial art. * Answer: False 
+
+
+Under the new Egyptian law, the application will not be accepted if it is filed after the lapse of two years from the date of the first commercial exploitation of the design by the right holder thereof either in Egypt or abroad. * Answer: True 
+
+
+Under the new Egyptian law, the application will not be accepted if it is filed after the lapse of one year from the date of the first commercial exploitation of the design by the right holder thereof either in Egypt or abroad. * Answer: False 
+
+
+Under the new Egyptian law, the application will be accepted even if it is filed after the lapse of two years from the date of the first commercial exploitation of the design by the right holder thereof either in Egypt or abroad. * Answer: False 
+
+
+In accordance with the law, any technical concept, method, system or any coded information stored in the layout-design of integrated circuits shall not be protected. * Answer: True 
+
+
+In accordance with the law, any technical concept, method, system or any coded information stored in the layout-design of integrated circuits shall be protected. * Answer: False 
+
+
+The act of reproducing, whether by incorporation in an integrated circuit or otherwise, the whole or any part of the protected layout design is prohibited under the Egyptian law. * Answer: True 
+
+
+The act of reproducing, whether by incorporation in an integrated circuit or otherwise, the whole or any part of the protected layout design is permitted under the Egyptian law. * Answer: False 
+
+
+Under the new IPRs law, it is permissible to any natural person or legal entity to independent creation for layout design, without obtaining a prior authorization from the rightful owner. * Answer: True 
+
+
+Under the new IPRs law, it is permissible to any natural person or legal entity to exhaustion of rights for layout design, without obtaining a prior authorization from the rightful owner. * Answer: True 
+
+
+Under the new IPRs law, it is permissible to any natural person or legal entity to innocent infringement for layout design, without obtaining a prior authorization from the rightful owner. * Answer: True 
+
+
+Under the new IPRs law, it is permissible to any natural person or legal entity to reverse engineering for layout design, without obtaining a prior authorization from the rightful owner. * Answer: True 
+
+
+Under the new IPRs law, it is permissible to any natural person or legal entity to personal and scientific use for layout design, without obtaining a prior authorization from the rightful owner. * Answer: True 
+
+
+Under the new IPRs law, acts performed without the authorization of the rightful holder for the purposes of examination, inspection, analysis of a protected layout-design shall not be considered unlawful. * Answer: True 
+
+
+Under the new IPRs law, acts performed without the authorization of the rightful holder for the purposes of examination, inspection, analysis of a protected layout-design shall be considered unlawful. * Answer: False 
+
+
+It is permissible under the new IPRs law to perform acts, without the authorization of the holder of the right, for personal use, or for education, training or scientific research of a protected layout-design. * Answer: True 
+
+
+It is not permissible under the new IPRs law to perform acts, without the authorization of the holder of the right, for personal use, or for education, training or scientific research of a protected layout-design. * Answer: False 
+
+
+The term of protection of layout-designs of integrated circuits is ten years. * Answer: True 
+
+
+The term of protection of layout-designs of integrated circuits is five years. * Answer: False 
+
+
+The term of protection of layout-designs of integrated circuits is ten years counted from the date of filing an application for registration in Egypt. * Answer: True 
+
+
+The term of protection of layout-designs of integrated circuits is ten years counted from the first commercial exploitation in Egypt or anywhere in the world. * Answer: True 
+
+In all cases, the protection period of the layout-designs of integrated circuits expires after a period of 15 years from the creation date of the design. * Answer: True
+
+
+In all cases, the protection period of the layout-designs of integrated circuits expires after a period of 20 years from the creation date of the design. * Answer: False 
+
+
+In accordance with the Agreement, undisclosed information is protected against unfair commercial practices, if the information is secret, has commercial value because it is secret and has been subject to reasonable steps to keep it secret. * Answer: True 
+
+
+The commercial value means that the information must be wanted or desired by competitors. * Answer: True 
+
+
+The undisclosed test information will be protected from “the date of its submission to the component authorities until it is no longer confidential, or for a period not exceeding five years, whichever comes first.” * Answer: True 
+
+
+The undisclosed test information will be protected from “the date of its submission to the component authorities until it is no longer confidential, or for a period not exceeding ten years, whichever comes first.” * Answer: False 
+Multiple Choice Questions (MCQs)
+1- ……… means that with regard to IP protection, any advantage, favor, privilege or immunity granted by a member to the nationals of any other country shall be accorded immediately and unconditionally to the nationals of all other member states.
+
+national treatment
+
+most-favored-nation treatment
+
+independent protection
+
+minimal protection standards
+Answer: most-favored-nation treatment
+
+2- ……….. This principle means that the acquisition and protection of IP rights in a country are determined under the laws of that country only, and not subject to the influences of other member countries.
+
+independent protection
+
+minimal protection standards
+
+priority
+
+transparency
+Answer: independent protection
+
+3- In patent or trademark prosecution, for example, the fact that a patent is granted in the U.S. does not guarantee it will be granted in China, and vice versa. Similarly, if a patent is invalidated in China, it does not mean that the patent will be invalidated in the U.S. as well.
+
+independent protection
+
+minimal protection standards
+
+priority
+
+transparency
+Answer: independent protection
+
+4- The principle of ……. allows foreign nationals the same treatment as nationals on some important substantive issues, but not in all aspects.
+
+national treatment
+
+independent protection
+
+minimal protection standards
+
+priority
+Answer: national treatment
+
+5- As the most basic principle in international IP protection, ……. requires a country to accord the same protection to the nationals of a foreign country as to its own nationals.
+
+national treatment
+
+independent protection
+
+minimal protection standards
+
+priority
+Answer: national treatment
+
+6- This principle means that the standards for IP protection stipulated by an international treaty should be the threshold for member countries, and that they may provide for higher degrees or greater extents of protection on a voluntary basis.
+
+minimal protection standards
+
+priority
+
+transparency
+
+the public interest
+Answer: minimal protection standards
+
+7- The international treaty only sets a “minimum obligation.” If a member country offers to assume heavier obligations, it is considered a courtesy, but such obligations should be assumed voluntarily and cannot be imposed on the member country.
+
+minimal protection standards
+
+priority
+
+transparency
+
+the public interest
+Answer: minimal protection standards
+
+8- whereby applicants for inventions, utility models, industrial designs or trademarks filed in one member country enjoy priority when they file the same applications in other member countries within a prescribed time limit.
+
+most-favored-nation treatment
+
+independent protection
+
+minimal protection standards
+
+priority
+Answer: priority
+
+9- the first filing date in one member country will be regarded as the priority date for any subsequent filings in other member countries and will be used as the start date for prior art searches and the grant of rights, regardless of whether any other party files the same application within the time limit.
+
+most-favored-nation treatment
+
+independent protection
+
+minimal protection standards
+
+priority
+Answer: priority
+
+10- ………shall be granted to any industrially applicable invention which is new, involves an inventive step whether such an invention is connected with new industrial products, new industrial processes, or a new application of known industrial processes.
+
+a patent
+
+a trademark
+
+Utility models
+
+Copyright
+Answer: a patent
+
+11- An invention, in order to be patentable, must satisfy the following criteria of patentability except……
+
+novelty
+
+inventive step
+
+industrially applicable
+
+marketing
+Answer: marketing
+
+12- …. means, the invention must show some new characteristic that is not known in the body of existing knowledge in its technical field.
+
+novelty
+
+inventive step
+
+industrially applicable
+
+prior art
+Answer: novelty
+
+13- ……………refers to “more than information about the invention disclosed by the inventor himself or by someone who has access to it."
+
+most-favored-nation treatment
+
+independent protection
+
+prior art
+
+minimal protection standards
+Answer: prior art
+
+14- …………. refers widely to any information existing anywhere, in written or oral form, or even through use, which has been made available to the public and which is technically relevant in that it may describe the invention.
+
+minimal protection standards
+
+prior art
+
+transparency
+
+the public interest
+Answer: prior art
+
+15- ……. Means, the invention should not be obvious to a person skilled in the art, having regard to any matter forming part of the state of the art.
+
+novelty
+
+inventive step - industrially applicable
+
+prior art
+Answer: inventive step
+
+16- ……means, the invention must show an inventive step that could not be deduced by a person with average knowledge of the technical field.
+
+novelty
+
+inventive step - industrially applicable
+
+prior art
+Answer: inventive step
+
+17- ……, it must be capable of being carried out in practice, and not being purely theoretical.
+
+novelty
+
+inventive step
+
+industrially applicable
+
+prior art
+Answer: industrially applicable
+
+18- It means that an invention is to be manufactured or made (if a product) or used (if a process) in any kind of industry, including agriculture.
+
+novelty
+
+inventive step
+
+industrially applicable
+
+prior art
+Answer: industrially applicable
+
+19- ….means, The invention must be of practical use, or capable of some kind of industrial application.
+
+novelty
+
+inventive step
+
+industrially applicable
+
+prior art
+Answer: industrially applicable
+
+20- Patents relating to a product confer on its owner exclusive rights to prevent third parties not having his consent from the following except….
+
+making, using,
+
+offering for sale, selling,
+
+using the process
+
+or importing for those purposes that product.”
+Answer: using the process
+
+21- With reference to a process patent, unauthorized third parties are prevented from the following except….
+
+using the process,
+
+making
+
+and from using, offering for sale, selling,
+
+or importing for these purposes at least the product obtained directly by that process.
+Answer: making
+
+22- i) a product must have been manufacturing or a manufacturing process of a product must have been used or serious preparations for any of this must have been taken place by a third party in Egypt; ii) good faith must exist on the side of the third party; and iii) all this must happen before the date of filing the patent application.
+
+Prior use exception
+
+The indirect use of the production process
+
+Use the invention in means of transport
+
+Regulatory review exception
+Answer: Prior use exception
+
+23- To allow activities to be undertaken under this exception, two conditions should be fulfilled. They are: i) indirect use of the patented process; and ii) the main purpose of using such a process should be obtaining a product (or products) different from that which is resulted from the direct application or use of the protected process.
+
+Prior use exception,
+
+The indirect use of the production process
+
+Use the invention in means of transport
+
+Regulatory review exception
+Answer: The indirect use of the production process
+
+24- Under the new Egyptian law, pharmaceutical firms, or any other types of companies or persons, are permitted to manufacture, assemble, use or sell the protected product during its protection term for the purpose of obtaining a marketing approval, provided the marketing of the product itself will not be carried out until the expiry of that term.
+
+Prior use exception
+
+The indirect use of the production process
+
+Use the invention in means of transport.
+
+Regulatory review exception
+Answer: Regulatory review exception
+
+25- Under the doctrine, once a patent holder, or anyone else authorized by the patent holder, has marketed his protected products in a country, region or on the international market, his rights are said to be “exhausted.”
+
+Prior use exception
+
+The indirect use of the production process
+
+The Doctrine of exhaustion - Regulatory review exception
+Answer: The Doctrine of exhaustion
+
+26- ……….is granted for “each new technical addition in the building or formation of means, tools, kits or their parts or products, preparation or production methods of the aforesaid and all items that are in current use."
+
+a patent
+
+a trademark
+
+Utility models
+
+Copyright
+Answer: Utility models
+
+27- The protection term for the utility model is …….. years starting from the date on which the application is submitted to Egypt’s Patent Office.
+
+7
+
+5
+
+10
+
+15
+Answer: 7
+
+28- is defined as “a product, in its final form or an intermediate form, in which the elements, at least one of which is an active element, and some or all of the interconnections are integrally formed on a piece of isolating material, and which is aimed at performing a specific electronic function.”
+
+An integrated circuit
+
+layout-designs.
+
+a trademark
+
+Utility models
+Answer: An integrated circuit
+
+29- The new IPRs law defines ….. as “the three-dimensional arrangement prepared for an integrated circuit intended for manufacturing.”
+
+An integrated circuit.
+
+layout-designs
+
+a trademark
+
+Utility models
+Answer: layout-designs
+
+30- under the new Egyptian law, the application will not be accepted if it is filed after the lapse of …… years from the date of the first commercial exploitation of the design by the right holder thereof either in Egypt or abroad.
+
+2
+
+3
+
+5
+
+7
+Answer: 2
+
+31- The new IPRs law prohibits the performance of the following acts so long as they are undertaken without a prior written authorisation by the owner of the right to a protected layout design except……
+
+Reproduction
+
+Importation, Sale or Distribution
+
+Commercial Exploitation
+
+Independent Creation
+Answer: Independent Creation
+
+32- Under the new IPRs law, it is permissible to any natural person or legal entity to perform one or more of certain acts, without obtaining a prior authorisation from the rightful owner to a protected layout design except……
+
+Reproduction
+
+Reverse Engineering
+
+Personal and Scientific Use
+
+Independent Creation
+Answer: Reproduction
+
+33- …….,Under the Egyptian law, the reproduction or commercial exploitation... shall not be considered unlawful acts, if these acts done by a person who did not know, or was not in a position to know, at the time of the act that the said integrated circuit or product incorporates a protected layout design.
+
+Innocent Infringement (bona fide acquirer)
+
+Reverse Engineering
+
+Personal and Scientific Use
+
+Independent Creation
+Answer: Innocent Infringement (bona fide acquirer)
+
+34- ……..,Under the new IPRs law, acts performed without the authorisation of the rightful holder for the purposes of examination, inspection, analysis of a protected layout-design shall not be considered unlawful.
+
+Innocent Infringement (bona fide acquirer)
+
+Reverse Engineering
+
+Personal and Scientific Use
+
+Independent Creation
+Answer: Reverse Engineering
+
+35- ……,The rightful holder may not exercise his right in respect of an identical new layout-design (topography) that was independently created by a third party.
+
+Innocent Infringement (bona fide acquirer)
+
+Reverse Engineering
+
+Personal and Scientific Use
+
+Independent Creation
+Answer: Independent Creation
+
+36- it is lawful to create an identical layout-design provided that it has been independently made.
+
+Innocent Infringement (bona fide acquirer)
+
+Reverse Engineering
+
+Personal and Scientific Use
+
+Independent Creation
+Answer: Independent Creation
+
+37- The doctrine, ……….., gives a legal justification for the adoption of what is known as “parallel imports."
+
+Reverse Engineering
+
+Personal and Scientific Use
+
+Independent Creation
+
+Exhaustion of Rights
+Answer: Exhaustion of Rights
+
+38- In all cases, the protection period of the layout-designs of integrated circuits expires after a period of …… years from the creation date of the design.
+
+15
+
+10
+
+7
+
+5
+Answer: 15
+
+39- In accordance with the Agreement, ……..is protected against unfair commercial practices, if the information is secret, has commercial value because it is secret and has been subject to reasonable steps to keep it secret.
+
+undisclosed information
+
+patent
+
+trademark
+
+Utility models
+Answer: undisclosed information
+
+40- any type of information that is related to trade in its broadest meaning can be protected under the current law as ……. so long as the legal requirements are fulfilled.
+
+undisclosed information
+
+patent
+
+trademark
+
+Utility models
+Answer: undisclosed information
+
+41- It is so if “it is not, as a body or in the precise configuration or assembly of its components, generally known or circulated among those involved in the industrial art within the scope of which the information falls."
+
+Secrecy
+
+Commercial value
+
+Reasonable steps
+
+New
+Answer: Secrecy
+
+42- The …… means that the information must be wanted or desired by competitors, whether because its use might increase the profits of its owner or reduce the losses, or whether its use might attract more customers to the business of the owner.
+
+Secrecy
+
+Commercial value
+
+Reasonable steps
+
+New
+Answer: Commercial value
+
+43- Such measures may be achieved by concluding agreements... or by other means such as “warnings, video controls, restrictions of access to the place where the trade secrets are put to use, division of work, codes, safes and black box agreements with contractors."
+
+Secrecy
+
+Commercial value
+
+Reasonable steps
+
+New
+Answer: Reasonable steps
+
+44- The law requires that the information must have been subject to effective measures under the circumstance, by the person lawfully in control of the information, to keep it secret.
+
+Secrecy
+
+Commercial value
+
+Reasonable steps
+
+New
+Answer: Reasonable steps
+
+45- committing any of these acts implies unfair competition, except….
+
+Using the information by others.
+
+Bribing the workers at the establishment which owns the information in order to acquire it.
+
+Inducing the employees to disclose information acquired by them by virtue of their jobs.
+
+Obtaining the information from general available sources.
+Answer: Obtaining the information from general available sources
+
+46- committing any of these acts implies unfair competition, except….
+
+Reverse Engineering Information.
+
+Disclosing by one of the contracting parties in “information Secrecy contracts” of the information that came to his knowledge through these contracts.
+
+Acquisition of information from their safekeeping places by using illegal means, such as stealing, or spying or the like.
+
+Obtaining the information by using deceptive or fraudulent ways.
+Answer: Reverse Engineering Information
+
+47- The following acts shall be considered Practices not Contrary to Honest Commercial practices, except…..
+
+Obtaining the information from general available sources.
+
+Reverse Engineering Information.
+
+Independent Acquisition of Information
+
+Using the information by others.
+Answer: Using the information by others
+
+48- The undisclosed test information will be protected from “the date of its submission to the component authorities until it is no longer confidential, or for a period not exceeding ….. years, whichever comes first.”
+
+10
+
+5
+
+15
+
+7
+Answer: 5
+

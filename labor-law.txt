@@ -1,0 +1,149 @@
+# Labor Law Revision Questions
+
+# True/False (format: statement line then Answer: True/False)
+Labor law applies to unpaid work.
+Answer: False
+The relationship between a patient and a doctor falls under the scope of labor law.
+Answer: False
+Public employees are not subject to labor law in Egypt.
+Answer: True
+Labor law applies only when a person works for another in return for a wage.
+Answer: True
+The labor law applies to domestic workers because their work involves physical tasks at home.
+Answer: False
+The labor law applies to employees in the public business sector, but only when there are no special provisions that regulate their work.
+Answer: True
+The employer has the right to supervise and direct the employee in the labor law context.
+Answer: True
+Family members of the employer who are supported financially are excluded from the personal scope of labor law.
+Answer: True
+The labor law applies to public employees working in state agencies and local government units.
+Answer: False
+The wage under labor law may only be paid in cash.
+Answer: False
+
+The Apprenticeship agreement requires the employer to train the apprentice in a specific vocation or trade.
+Answer: True
+The apprentice must be aged between 16 and 25 to enter into an apprenticeship agreement.
+Answer: False
+Employees are given greater bargaining power through trade unions.
+Answer: True
+A probationary contract allows the employer to terminate the contract at any time during the probation period.
+Answer: True
+The probationary contract can be applied multiple times with the same employer.
+Answer: False
+
+The labor contract must be written in Arabic and in three copies.
+Answer: True
+The worker can establish his rights in the absence of a written contract by methods of evidence.
+Answer: True
+The minimum age for a worker to enter into a labor contract is 14 years.
+Answer: True
+The employer has responsibility to state the kind of work the employee is obliged to do in the contract.
+Answer: True
+
+The fixed-term labor contract terminates automatically upon the expiration of its period.
+Answer: True
+An indefinite-term labor contract can be terminated by either party without providing any prior notice.
+Answer: False
+The maximum duration for a fixed-term labor contract is ten years.
+Answer: False
+A labor contract for a specific project ends when the project is completed.
+Answer: True
+The employee can terminate a fixed-term labor contract after five years without compensation.
+Answer: True
+The employer may terminate a fixed-term labor contract at any time without any penalty.
+Answer: False
+
+# MCQ (format: "n - question" then 4 options then Answer: exact correct option)
+1 - What does labor law primarily regulate?
+Relationships based on voluntary work.
+Relationships arising from paid work.
+Relationships between family members.
+Relationships involving charitable work.
+Answer: Relationships arising from paid work.
+
+2 - What does the dependency relationship imply in labor law?
+The employer cannot give instructions.
+The employee works independently.
+The employer has the right to supervise and direct the employee.
+The employee is self-managed.
+Answer: The employer has the right to supervise and direct the employee.
+
+3 - What is required for the labor law to apply to a work relationship?
+The work must be done voluntarily.
+The work must be unpaid.
+There must be a wage and a dependency relationship.
+The work must be for a specific duration.
+Answer: There must be a wage and a dependency relationship.
+
+4 - Which of the following categories of workers are subject to the labor law in Egypt?
+Public employees.
+Workers in public business sector companies.
+Workers in private companies.
+All of the above.
+Answer: Workers in private companies.
+
+5 - What is required for an apprenticeship agreement to be valid?
+It must be verbal.
+It must be in writing and contain the period for learning.
+It must not specify the learning period.
+It must be approved by the trade union.
+Answer: It must be in writing and contain the period for learning.
+
+6 - Which of the following is true about the probationary contract?
+It is a permanent employment contract.
+It allows a worker to be appointed under probation multiple times.
+It is used to evaluate the worker's suitability for permanent employment.
+It is automatically extended for one year.
+Answer: It is used to evaluate the worker's suitability for permanent employment.
+
+7 - What is the maximum duration for a probationary contract?
+2 months.
+3 months.
+4 months.
+6 months.
+Answer: 3 months.
+
+8 - What is the minimum age for employment in general?
+16 years.
+13 years.
+14 years.
+15 years.
+Answer: 15 years.
+
+9 - What should be included in the labor contract?
+Only the name and address of the employer.
+The nature of work, period of work, and wage details.
+The qualifications of the employee.
+All of the above.
+Answer: All of the above.
+
+10 - What can the worker do if no written labor contract exists?
+The worker cannot establish his rights in any way.
+The worker can establish his rights using all methods of evidence.
+The worker must wait for the employer to provide a written contract.
+The worker loses all his rights without a written contract.
+Answer: The worker can establish his rights using all methods of evidence.
+
+11 - What happens if both parties continue performing a fixed-term contract after its expiry?
+The contract is renewed indefinitely.
+The contract terminates.
+The contract is automatically extended for another fixed term.
+The employee must be compensated.
+Answer: The contract is renewed indefinitely.
+
+12 - What is the maximum duration of a fixed-term labor contract?
+3 years.
+5 years.
+10 years.
+There is no limit.
+Answer: 5 years.
+
+13 - What notice period must an employee provide if they wish to terminate an indefinite-term contract with less than 10 years of service?
+One month.
+Two months.
+Three months.
+No notice required.
+Answer: Two months.
+

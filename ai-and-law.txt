@@ -1,0 +1,59 @@
+# AI and Law
+
+SECTION A: TRUE/FALSE QUESTIONS
+Question: The artificial intelligence systems are defined as machines that imply a human-type of behavior, in the sense that it is meant to signify actions done by computers that require intelligence when done by humans.
+Answer: TRUE
+Question: The artificial intelligence could not incur civil liability or criminal responsibility until the legislator provides that it has the legal personality.
+Answer: TRUE
+Question: The artificial intelligence could not produce paintings and music melody and other kinds of art works.
+Answer: FALSE
+Question: AI systems cannot generate novel and valuable ideas.
+Answer: FALSE
+Question: AI systems can engage with humans and other machines through various forms of interaction.
+Answer: TRUE
+Question: Legal personality is limited to the natural person.
+Answer: FALSE
+Question: A fetus can have certain rights like inheritance rights.
+Answer: TRUE
+Question: The Egyptian law recognizes the legal personality of non-human beings.
+Answer: TRUE
+Question: The European Economic and Social Council also opposed, in an opinion published in May 2017, the establishment of a legal personality for robots.
+Answer: TRUE
+
+SECTION B: MULTIPLE CHOICE QUESTIONS
+Question: Artificial intelligence robots work in:
+a) Industries
+b) Surgery in hospitals
+c) Chat robots
+d) All of them
+Question: __________ means that AI systems can adjust their operations based on changes in the environment or task requirements.
+a) Flexibility
+b) Creativity
+c) Social Awareness
+d) Autonomy
+Question: Entities created by individuals to engage in business ventures are a type of:
+a) Corporations
+b) Partnerships
+c) Government Entities
+d) None of them
+Question: __________ means that some individuals may not fully exercise their legal capacity until they reach the required age.
+a) Legal Capacity
+b) Beginning of Legal Capacity
+c) End of Legal Capacity
+d) Incapacity
+Question: AI systems can interpret and make sense of sensory data from the environment, such as:
+a) Visual information
+b) Auditory information
+c) Tactile information
+d) All of them
+Question: AI systems can generate:
+a) Valuable ideas
+b) Solutions
+c) Artifacts
+d) All of them
+Question: Associations and companies, or groups of funds, such as institutions are called:
+a) Moral persons
+b) Juridical Person
+c) Legal person
+d) All of them
+

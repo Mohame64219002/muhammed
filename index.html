@@ -1,0 +1,3087 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>كلية القانون - نظام الاختبارات</title>
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ========== CSS FOR SPLASH SCREEN ========== */
+        #splashScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s;
+        }
+
+        #matrixCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            filter: blur(0.3px);
+        }
+
+        .laser-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            margin-bottom: 50px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .laser-beam {
+            position: absolute;
+            width: 3px;
+            height: 0;
+            background: linear-gradient(to bottom, #ff0000, #ff3333, #ff0000);
+            box-shadow: 0 0 8px #ff0000, 0 0 15px #ff0000, 0 0 25px #ff0000;
+            border-radius: 2px;
+            transform-origin: top;
+            animation: laser-draw 4s linear forwards;
+            z-index: 5;
+        }
+
+        .designer-name {
+            font-size: 0;
+            font-weight: bold;
+            color: transparent;
+            position: relative;
+            z-index: 10;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .designer-name span {
+            display: inline-block;
+            font-size: 4rem;
+            color: transparent;
+            text-shadow: none;
+            position: relative;
+            animation: reveal-char 0.1s forwards;
+            animation-delay: calc(var(--char-index) * 0.1s + 0.5s);
+        }
+
+        .designer-name span::after {
+            content: attr(data-char);
+            position: absolute;
+            top: 0;
+            left: 0;
+            color: #ff0000;
+            text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 30px #ff0000, 0 0 40px #ff0000, 0 0 70px #ff0000, 0 0 80px #ff0000, 0 0 100px #ff0000;
+            opacity: 0;
+            animation: char-glow 2s infinite alternate;
+            animation-delay: calc(var(--char-index) * 0.1s + 1s);
+        }
+
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(0, 255, 0, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 0, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+            animation: grid-pulse 4s infinite;
+        }
+
+        .progress-container {
+            width: 80%;
+            max-width: 700px;
+            background-color: rgba(0, 20, 0, 0.5);
+            border-radius: 10px;
+            padding: 5px;
+            margin-top: 50px;
+            border: 2px solid #0f0;
+            box-shadow: 0 0 15px #0f0, inset 0 0 10px rgba(0, 255, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+
+        .progress-bar {
+            height: 30px;
+            background: linear-gradient(90deg, #0f0 0%, #0a0 25%, #0f0 50%, #0a0 75%, #0f0 100%);
+            width: 0%;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+            transition: width 0.3s ease;
+        }
+
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: progress-shine 1.5s infinite;
+        }
+
+        .matrix-code {
+            position: absolute;
+            color: #0f0;
+            font-size: 16px;
+            font-weight: bold;
+            opacity: 0.7;
+            text-shadow: 0 0 5px #0f0;
+            z-index: -1;
+        }
+
+        .info-panel {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 30, 0, 0.3);
+            padding: 15px;
+            border: 1px solid #0f0;
+            border-radius: 5px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 10px #0f0;
+        }
+
+        .info-item {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        .countdown {
+            font-size: 3rem;
+            color: #ff0000;
+            text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            animation: countdown-pulse 1s infinite;
+        }
+
+        .system-log {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            width: 300px;
+            height: 150px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid #0f0;
+            padding: 10px;
+            overflow: hidden;
+            font-size: 0.8rem;
+        }
+
+        .log-line {
+            margin: 2px 0;
+            animation: log-fade 0.5s ease;
+        }
+
+        @keyframes laser-draw {
+            0% {
+                height: 0;
+                opacity: 1;
+            }
+
+            50% {
+                height: 100px;
+                opacity: 1;
+            }
+
+            100% {
+                height: 200px;
+                opacity: 0;
+            }
+        }
+
+        @keyframes reveal-char {
+            0% {
+                font-size: 0;
+                color: transparent;
+            }
+
+            100% {
+                font-size: 4rem;
+                color: #ff0000;
+            }
+        }
+
+        @keyframes char-glow {
+            0% {
+                opacity: 0.7;
+                text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+            }
+
+            100% {
+                opacity: 1;
+                text-shadow: 0 0 20px #ff0000, 0 0 30px #ff0000, 0 0 40px #ff0000, 0 0 70px #ff0000;
+            }
+        }
+
+        @keyframes progress-shine {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        @keyframes grid-pulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes countdown-pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.7;
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes log-fade {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes move-x {
+            0% {
+                transform: translateX(-100px);
+            }
+
+            100% {
+                transform: translateX(calc(100vw + 100px));
+            }
+        }
+
+        @keyframes move-y {
+            0% {
+                transform: translateY(-100px);
+            }
+
+            100% {
+                transform: translateY(calc(100vh + 100px));
+            }
+        }
+
+        /* ========== CSS FOR MAIN PLATFORM ========== */
+        :root {
+            --primary: #0F172A;
+            --secondary: #06B6D4;
+            --accent: #8B5CF6;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --dark: #020617;
+            --light: #F1F5F9;
+            --glass: rgba(255, 255, 255, 0.05);
+            --shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            --card-bg: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(2, 6, 23, 0.95));
+            --glow: 0 0 30px rgba(6, 182, 212, 0.2);
+            --incorrect: #F97316;
+            --bg-primary: #0F172A;
+            --bg-secondary: #1E293B;
+            --text-primary: #F1F5F9;
+            --border-color: rgba(6, 182, 212, 0.3);
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --primary: #F5F5F5;
+                --secondary: #2196F3;
+                --accent: #1565C0;
+                --dark: #E0E0E0;
+                --light: #0F172A;
+                --card-bg: linear-gradient(145deg, rgba(33, 150, 243, 0.08), rgba(33, 150, 243, 0.05));
+                --incorrect: #E85D04;
+                --bg-primary: #F5F5F5;
+                --bg-secondary: #E8EAF6;
+                --text-primary: #212121;
+                --border-color: rgba(33, 150, 243, 0.3);
+            }
+        }
+
+        body.light-mode {
+            --primary: #F5F5F5;
+            --secondary: #2196F3;
+            --accent: #1565C0;
+            --dark: #E0E0E0;
+            --light: #0F172A;
+            --card-bg: linear-gradient(145deg, rgba(33, 150, 243, 0.08), rgba(33, 150, 243, 0.05));
+            --incorrect: #E85D04;
+            --bg-primary: #F5F5F5;
+            --bg-secondary: #E8EAF6;
+            --text-primary: #212121;
+            --border-color: rgba(33, 150, 243, 0.3);
+        }
+
+        body.dark-mode {
+            --primary: #0F172A;
+            --secondary: #06B6D4;
+            --accent: #8B5CF6;
+            --dark: #020617;
+            --light: #F1F5F9;
+            --card-bg: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(2, 6, 23, 0.95));
+            --glow: 0 0 30px rgba(6, 182, 212, 0.2);
+            --bg-primary: #0F172A;
+            --bg-secondary: #1E293B;
+            --text-primary: #F1F5F9;
+            --border-color: rgba(6, 182, 212, 0.3);
+        }
+
+        /* Test Bank button special styling for light mode */
+        body.light-mode .testbank-btn,
+        body.light-mode .testbank-evidence-btn,
+        body.light-mode .testbank-humanitarian-btn {
+            border: 2px solid #FF6B35 !important;
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%) !important;
+            color: #FFFFFF !important;
+            animation: testbank-glow-orange 2s infinite alternate;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3) !important;
+        }
+
+        body.light-mode .testbank-btn:hover,
+        body.light-mode .testbank-evidence-btn:hover,
+        body.light-mode .testbank-humanitarian-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.45) !important;
+        }
+
+        /* Light mode - Subject/Exam button styling */
+        body.light-mode #subjectScreen .subject-btn,
+        body.light-mode #welcomeScreen .subject-btn,
+        body.light-mode #welcomeScreen .exam-option {
+            background: linear-gradient(145deg, #2196F3, #1976D2) !important;
+            border: 2px solid #1565C0 !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 8px 20px rgba(33, 150, 243, 0.25) !important;
+        }
+
+        body.light-mode #subjectScreen .subject-btn:hover,
+        body.light-mode #welcomeScreen .subject-btn:hover,
+        body.light-mode #welcomeScreen .exam-option:hover {
+            background: linear-gradient(145deg, #1976D2, #1565C0) !important;
+            border-color: #0D47A1 !important;
+            box-shadow: 0 12px 30px rgba(33, 150, 243, 0.35) !important;
+            transform: translateY(-3px);
+        }
+
+        body.light-mode #subjectScreen .subject-btn.active,
+        body.light-mode #welcomeScreen .subject-btn.active,
+        body.light-mode #welcomeScreen .exam-option.active {
+            background: linear-gradient(135deg, #1565C0, #0D47A1) !important;
+            border-color: #0D47A1 !important;
+            box-shadow: 0 12px 35px rgba(13, 71, 161, 0.4) !important;
+        }
+
+        @keyframes testbank-glow-orange {
+            0% {
+                box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+            }
+            100% {
+                box-shadow: 0 5px 25px rgba(255, 107, 53, 0.5), 0 0 30px rgba(247, 147, 30, 0.3);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .arabic-text {
+            font-family: 'Cairo', 'Arial', sans-serif !important;
+            text-align: right !important;
+            direction: rtl !important;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 50%, var(--accent) 100%);
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            padding: 15px;
+        }
+
+        .card {
+            background: rgba(44, 62, 80, 0.85);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow), var(--glow), inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 1px rgba(52, 152, 219, 0.2);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass);
+        }
+
+        .designer-credit {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--secondary);
+            background: rgba(44, 62, 80, 0.8);
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--secondary);
+            z-index: 10;
+            text-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+        }
+
+        .theme-switcher-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(107, 114, 128, 0.3);
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-switcher-btn:hover {
+            background: rgba(6, 182, 212, 0.2);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+            transform: scale(1.1);
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #mainPlatform.login-mode .screen {
+            display: none !important;
+        }
+
+        #mainPlatform.login-mode #loginScreen {
+            display: flex !important;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #mainPlatform {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        #mainPlatform.login-mode {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            display: flex !important;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 999;
+        }
+
+        #mainPlatform.login-mode .container {
+            max-width: 450px;
+            width: 100%;
+            padding: 0;
+        }
+
+        #mainPlatform.login-mode .card {
+            background: rgba(44, 62, 80, 0.15);
+            padding: 40px;
+            box-shadow: 0 0 0 1px rgba(52, 152, 219, 0.2);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 450px;
+            backdrop-filter: blur(5px);
+        }
+
+        #mainPlatform.login-mode .designer-credit {
+            display: none !important;
+        }
+
+        #mainPlatform.login-mode .floating-elements {
+            display: none !important;
+        }
+
+        #mainPlatform.login-mode .timer-container {
+            display: none !important;
+        }
+
+        .login-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            filter: drop-shadow(0 0 10px rgba(52, 152, 219, 0.3));
+        }
+
+        #mainPlatform.login-mode .login-icon {
+            display: none !important;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--secondary), var(--light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        #mainPlatform.login-mode h1,
+        #mainPlatform.login-mode h2,
+        #mainPlatform.login-mode h3 {
+            display: none !important;
+        }
+
+        .subject-title {
+            color: var(--secondary);
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(52, 152, 219, 0.2);
+        }
+
+        #mainPlatform.login-mode .subject-title {
+            display: none !important;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--secondary);
+            font-weight: 600;
+            text-shadow: 0 0 5px rgba(52, 152, 219, 0.2);
+        }
+
+        #mainPlatform.login-mode label {
+            display: none !important;
+        }
+
+        #mainPlatform.login-mode input[type="text"] {
+            background: rgba(255, 255, 255, 0.06) !important;
+            border: 1px solid rgba(255, 255, 255, 0.18) !important;
+            border-radius: 12px !important;
+            box-shadow: none !important;
+            padding: 12px 14px !important;
+            text-align: center;
+        }
+
+        #mainPlatform.login-mode input[type="text"]::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        #mainPlatform.login-mode input[type="text"]:focus {
+            box-shadow: none !important;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            background: rgba(44, 62, 80, 0.7);
+            color: var(--light);
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--light);
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        #mainPlatform.login-mode .btn {
+            padding: 18px;
+            font-size: 18px;
+            margin-top: 0;
+            background: linear-gradient(135deg, var(--secondary), #2980B9);
+        }
+
+        #mainPlatform.login-mode #loginBtn {
+            width: 160px;
+            padding: 10px 14px;
+            font-size: 14px;
+            margin: 12px auto 0;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.95), rgba(127, 140, 141, 0.85)) !important;
+            border: 1px solid rgba(255, 255, 255, 0.18) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25) !important;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+            color: var(--light);
+        }
+
+        #mainPlatform.login-mode #loginBtn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 38px rgba(0, 0, 0, 0.28) !important;
+            opacity: 0.95;
+        }
+
+        #mainPlatform.login-mode .login-box {
+            width: min(420px, 92vw);
+            padding: 18px 18px 16px;
+            border-radius: 18px;
+            background: rgba(15, 23, 42, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(127, 140, 141, 0.4);
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .subject-selector {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .subject-btn {
+            background: rgba(44, 62, 80, 0.7);
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--light);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+            position: relative;
+        }
+
+        .subject-btn:hover {
+            transform: translateY(-3px);
+            border-color: var(--secondary);
+            box-shadow: 0 5px 20px rgba(52, 152, 219, 0.3);
+        }
+
+        .subject-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(52, 152, 219, 0.3);
+        }
+
+        .subject-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .testbank-btn {
+            border: 2px solid #27AE60 !important;
+            background: rgba(39, 174, 96, 0.1) !important;
+            animation: testbank-glow 2s infinite alternate;
+        }
+
+        .testbank-btn:hover {
+            background: rgba(39, 174, 96, 0.2) !important;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.3) !important;
+        }
+
+        .testbank-btn.active {
+            background: linear-gradient(135deg, rgba(39, 174, 96, 0.2), rgba(33, 150, 83, 0.3)) !important;
+            border-color: #27AE60 !important;
+        }
+
+        @keyframes testbank-glow {
+            0% {
+                box-shadow: 0 0 5px rgba(39, 174, 96, 0.4);
+            }
+
+            100% {
+                box-shadow: 0 0 20px rgba(39, 174, 96, 0.6), 0 0 30px rgba(39, 174, 96, 0.3);
+            }
+        }
+
+        .testbank-humanitarian-btn {
+            border: 2px solid #F39C12 !important;
+            background: rgba(243, 156, 18, 0.1) !important;
+            animation: testbank-humanitarian-glow 2s infinite alternate;
+        }
+
+        .testbank-humanitarian-btn:hover {
+            background: rgba(243, 156, 18, 0.2) !important;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(243, 156, 18, 0.3) !important;
+        }
+
+        .testbank-humanitarian-btn.active {
+            background: linear-gradient(135deg, rgba(243, 156, 18, 0.2), rgba(211, 136, 16, 0.3)) !important;
+            border-color: #F39C12 !important;
+        }
+
+        @keyframes testbank-humanitarian-glow {
+            0% {
+                box-shadow: 0 0 5px rgba(243, 156, 18, 0.4);
+            }
+
+            100% {
+                box-shadow: 0 0 20px rgba(243, 156, 18, 0.6), 0 0 30px rgba(243, 156, 18, 0.3);
+            }
+        }
+
+        .testbank-evidence-btn {
+            border: 2px solid #34495E !important;
+            background: rgba(52, 73, 94, 0.1) !important;
+            animation: testbank-family-glow 3s infinite alternate;
+        }
+
+        .testbank-evidence-btn:hover {
+            background: linear-gradient(135deg, rgba(52, 73, 94, 0.15), rgba(44, 62, 80, 0.25)) !important;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(52, 73, 94, 0.4) !important;
+            border-color: #3498DB !important;
+        }
+
+        .testbank-evidence-btn.active {
+            background: linear-gradient(135deg, rgba(52, 73, 94, 0.2), rgba(44, 62, 80, 0.3)) !important;
+            border-color: #3498DB !important;
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.4) !important;
+        }
+
+        @keyframes testbank-family-glow {
+            0% {
+                box-shadow: 0 0 5px rgba(52, 73, 94, 0.3);
+            }
+
+            100% {
+                box-shadow: 0 0 15px rgba(52, 73, 94, 0.5), 0 0 25px rgba(52, 152, 219, 0.3);
+            }
+        }
+
+        .timer-container {
+            background: rgba(44, 62, 80, 0.8);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: var(--secondary);
+            border: 1px solid var(--secondary);
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            font-weight: 600;
+            text-shadow: 0 0 5px rgba(52, 152, 219, 0.2);
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(44, 62, 80, 0.7);
+            border-radius: 5px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--accent), var(--secondary));
+            border-radius: 5px;
+            transition: width 0.5s;
+        }
+
+        .question-container {
+            margin-bottom: 25px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: var(--light);
+            background: rgba(44, 62, 80, 0.5);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            background: rgba(44, 62, 80, 0.7);
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            min-height: 60px;
+        }
+
+        .option:hover {
+            background: rgba(52, 73, 94, 0.7);
+            transform: translateX(5px);
+            border-color: var(--secondary);
+        }
+
+        .option.selected {
+            background: rgba(52, 152, 219, 0.15);
+            border-color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .navigation .btn {
+            width: 48%;
+            margin-top: 0;
+        }
+
+        .results-summary {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(44, 62, 80, 0.7);
+            border-radius: 15px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .score-display {
+            font-size: 48px;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+            background: linear-gradient(135deg, var(--secondary), var(--light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .review-container {
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .review-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(44, 62, 80, 0.5);
+        }
+
+        .review-item.incorrect {
+            border-left: 4px solid var(--incorrect);
+            /* استخدام اللون البرتقالي الذهبي للإجابات الخطأ */
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: rgba(44, 62, 80, 0.7);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--secondary);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--light);
+            opacity: 0.9;
+        }
+
+        .stats-history {
+            background: rgba(44, 62, 80, 0.5);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .error-message {
+            color: var(--accent);
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+            display: none;
+            text-shadow: 0 0 10px rgba(127, 140, 141, 0.5);
+        }
+
+        .time-up-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(44, 62, 80, 0.95);
+            color: var(--accent);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            z-index: 1000;
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 30px rgba(127, 140, 141, 0.5);
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .floating-elements {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: -2;
+            display: none;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(52, 152, 219, 0.05);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+            }
+        }
+
+        .back-btn {
+            background: rgba(44, 62, 80, 0.7);
+            color: var(--secondary);
+            border: 1px solid var(--secondary);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(52, 152, 219, 0.15);
+            transform: translateX(-5px);
+        }
+
+        .btn-testbank-civil {
+            background: linear-gradient(135deg, #27AE60, #219653) !important;
+        }
+
+        .btn-testbank-civil:hover {
+            background: linear-gradient(135deg, #219653, #27AE60) !important;
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.4) !important;
+        }
+
+        .btn-testbank-humanitarian {
+            background: linear-gradient(135deg, #F39C12, #D38810) !important;
+        }
+
+        .btn-testbank-humanitarian:hover {
+            background: linear-gradient(135deg, #D38810, #F39C12) !important;
+            box-shadow: 0 8px 25px rgba(243, 156, 18, 0.4) !important;
+        }
+
+        .btn-testbank-evidence {
+            background: linear-gradient(135deg, #34495E, #2C3E50) !important;
+        }
+
+        .btn-testbank-evidence:hover {
+            background: linear-gradient(135deg, #2C3E50, #34495E) !important;
+            box-shadow: 0 8px 25px rgba(52, 73, 94, 0.4) !important;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #27AE60, #219653);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: slideIn 0.5s ease;
+            max-width: 400px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* تحسينات للأجهزة الصغيرة جداً (جوالات صغيرة) */
+        @media (max-width: 320px) {
+
+            /* تحسينات شاشة البداية */
+            .designer-name span {
+                font-size: 1.8rem !important;
+                line-height: 1.2;
+            }
+
+            .laser-container {
+                height: 100px !important;
+                margin-bottom: 30px !important;
+            }
+
+            .countdown {
+                font-size: 1.5rem !important;
+                margin: 15px 0 !important;
+            }
+
+            .system-log {
+                width: 150px !important;
+                height: 80px !important;
+                font-size: 0.6rem !important;
+                bottom: 10px !important;
+                left: 10px !important;
+            }
+
+            .progress-container {
+                width: 90% !important;
+                margin-top: 30px !important;
+            }
+
+            .info-panel {
+                top: 10px !important;
+                right: 10px !important;
+                padding: 8px !important;
+                font-size: 0.7rem !important;
+            }
+
+            /* تحسينات المنصة الرئيسية */
+            body {
+                padding: 5px !important;
+            }
+
+            .container {
+                padding: 5px !important;
+                max-width: 100% !important;
+            }
+
+            .card {
+                padding: 15px !important;
+                border-radius: 15px !important;
+            }
+
+            h1,
+            h2,
+            h3 {
+                font-size: 20px !important;
+                line-height: 1.3 !important;
+            }
+
+            .subject-selector {
+                grid-template-columns: 1fr !important;
+                gap: 8px !important;
+                margin: 15px 0 !important;
+            }
+
+            .subject-btn {
+                padding: 12px !important;
+                min-height: 80px !important;
+                font-size: 14px !important;
+            }
+
+            .subject-icon {
+                font-size: 20px !important;
+                margin-bottom: 5px !important;
+            }
+
+            .question-text {
+                font-size: 14px !important;
+                padding: 12px !important;
+                line-height: 1.5 !important;
+            }
+
+            .btn {
+                padding: 12px !important;
+                font-size: 14px !important;
+                min-height: 50px !important;
+            }
+
+            .score-display {
+                font-size: 32px !important;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr !important;
+                gap: 10px !important;
+            }
+
+            .timer-container {
+                padding: 8px 12px !important;
+                font-size: 14px !important;
+            }
+
+            .option {
+                padding: 12px !important;
+                min-height: 50px !important;
+                font-size: 14px !important;
+            }
+
+            .navigation {
+                flex-direction: column !important;
+                gap: 8px !important;
+            }
+
+            .navigation .btn {
+                width: 100% !important;
+                margin: 0 !important;
+            }
+        }
+
+        /* تحسينات للجوالات المتوسطة */
+        @media (min-width: 321px) and (max-width: 480px) {
+
+            /* تحسينات شاشة البداية */
+            .designer-name span {
+                font-size: 2.2rem !important;
+            }
+
+            .laser-container {
+                height: 120px !important;
+                margin-bottom: 40px !important;
+            }
+
+            .countdown {
+                font-size: 1.8rem !important;
+            }
+
+            .system-log {
+                width: 180px !important;
+                height: 100px !important;
+                font-size: 0.7rem !important;
+                bottom: 15px !important;
+                left: 15px !important;
+            }
+
+            .progress-container {
+                width: 85% !important;
+                margin-top: 40px !important;
+            }
+
+            /* تحسينات المنصة الرئيسية */
+            body {
+                padding: 10px !important;
+            }
+
+            .container {
+                padding: 10px !important;
+                max-width: 100% !important;
+            }
+
+            .card {
+                padding: 20px !important;
+            }
+
+            h1,
+            h2,
+            h3 {
+                font-size: 24px !important;
+            }
+
+            .subject-selector {
+                grid-template-columns: 1fr !important;
+                gap: 10px !important;
+                margin: 20px 0 !important;
+            }
+
+            .subject-btn {
+                padding: 15px !important;
+                min-height: 100px !important;
+                font-size: 15px !important;
+            }
+
+            .question-text {
+                font-size: 16px !important;
+                padding: 15px !important;
+            }
+
+            .btn {
+                padding: 14px !important;
+                font-size: 15px !important;
+                min-height: 55px !important;
+            }
+
+            .score-display {
+                font-size: 36px !important;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .option {
+                padding: 14px !important;
+                min-height: 55px !important;
+                font-size: 15px !important;
+            }
+        }
+
+        /* تحسينات للتابلت */
+        @media (min-width: 481px) and (max-width: 768px) {
+            .container {
+                padding: 10px !important;
+                max-width: 95% !important;
+            }
+
+            .card {
+                padding: 20px !important;
+            }
+
+            h1,
+            h2,
+            h3 {
+                font-size: 26px !important;
+            }
+
+            .subject-selector {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 12px !important;
+            }
+
+            .navigation {
+                flex-direction: column !important;
+                gap: 10px !important;
+            }
+
+            .navigation .btn {
+                width: 100% !important;
+            }
+
+            .question-text {
+                font-size: 17px !important;
+                padding: 18px !important;
+            }
+
+            .option {
+                padding: 15px !important;
+                min-height: 60px !important;
+            }
+        }
+
+        /* تحسينات للاب توب */
+        @media (min-width: 769px) and (max-width: 1200px) {
+            .container {
+                max-width: 90% !important;
+            }
+
+            .subject-selector {
+                gap: 20px !important;
+            }
+        }
+
+        /* تحسينات للشاشات الكبيرة */
+        @media (min-width: 1201px) {
+            .container {
+                max-width: 70% !important;
+            }
+
+            .card {
+                padding: 30px !important;
+            }
+        }
+
+        /* تحسينات للشاشات التي تعمل باللمس */
+        @media (hover: none) and (pointer: coarse) {
+
+            .option:hover,
+            .subject-btn:hover,
+            .btn:hover {
+                transform: none !important;
+            }
+
+            .option {
+                min-height: 70px !important;
+                padding: 20px !important;
+            }
+
+            .btn {
+                min-height: 55px !important;
+            }
+
+            .subject-btn {
+                min-height: 130px !important;
+            }
+
+            .navigation {
+                gap: 10px !important;
+            }
+        }
+
+        /* تحسينات إضافية للاستجابة */
+        @media (max-height: 700px) {
+            .subject-btn {
+                min-height: 100px !important;
+                padding: 12px !important;
+            }
+
+            .question-text {
+                padding: 15px !important;
+                margin-bottom: 15px !important;
+            }
+
+            .option {
+                padding: 12px !important;
+                min-height: 50px !important;
+            }
+
+            .results-summary {
+                padding: 15px !important;
+            }
+        }
+
+        @media (max-width: 768px) and (max-height: 700px) {
+
+            .testbank-btn,
+            .testbank-humanitarian-btn,
+            .testbank-evidence-btn {
+                animation: none !important;
+            }
+
+            .floating-elements {
+                display: none !important;
+            }
+
+            .progress-bar::before {
+                animation: none !important;
+            }
+        }
+
+        @media (max-device-width: 768px) and (max-device-height: 1024px) {
+            .floating-elements {
+                opacity: 0.3 !important;
+            }
+
+            .floating-element {
+                animation-duration: 25s !important;
+            }
+
+            .designer-name span::after {
+                text-shadow: 0 0 5px #ff0000 !important;
+            }
+        }
+
+        /* تحسينات للغة العربية */
+        .rtl-text {
+            font-family: 'Cairo', sans-serif !important;
+            text-align: right !important;
+            direction: rtl !important;
+            line-height: 1.8 !important;
+        }
+
+        /* تحسينات لشاشة الإحصائيات */
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr !important;
+                gap: 10px !important;
+            }
+
+            .stat-card {
+                padding: 15px !important;
+            }
+
+            .stat-value {
+                font-size: 24px !important;
+            }
+
+            .stats-history {
+                padding: 15px !important;
+                max-height: 250px !important;
+            }
+
+            .history-item {
+                padding: 10px !important;
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 5px !important;
+            }
+        }
+
+        /* تحسينات لشاشة النتائج */
+        @media (max-width: 768px) {
+            .review-container {
+                max-height: 250px !important;
+            }
+
+            .review-item {
+                padding: 12px !important;
+            }
+        }
+
+        /* ========== MODERN COLORS FOR MAIN SCREENS ========== */
+        #subjectScreen {
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+
+        #subjectScreen .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 30px rgba(6, 182, 212, 0.15);
+        }
+
+        #subjectScreen h2 {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #subjectScreen .subject-btn {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.6), rgba(30, 41, 59, 0.6));
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        #subjectScreen .subject-btn:hover {
+            background: linear-gradient(145deg, rgba(6, 182, 212, 0.15), rgba(139, 92, 246, 0.15));
+            border-color: var(--secondary);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.25);
+            transform: translateY(-5px);
+        }
+
+        #subjectScreen .subject-btn.active {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(139, 92, 246, 0.2));
+            border-color: var(--secondary);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        #welcomeScreen {
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+
+        #welcomeScreen .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 30px rgba(6, 182, 212, 0.15);
+        }
+
+        #welcomeScreen h2 {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #welcomeScreen .subject-btn {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.6), rgba(30, 41, 59, 0.6));
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        #welcomeScreen .subject-btn:hover {
+            background: linear-gradient(145deg, rgba(6, 182, 212, 0.15), rgba(139, 92, 246, 0.15));
+            border-color: var(--secondary);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.25);
+            transform: translateY(-5px);
+        }
+
+        #welcomeScreen .subject-btn.active {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(139, 92, 246, 0.2));
+            border-color: var(--secondary);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        #quizScreen {
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+
+        #quizScreen .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 30px rgba(6, 182, 212, 0.15);
+        }
+
+        #quizScreen .question-text {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.8));
+            border-left: 4px solid var(--secondary);
+            border-radius: 12px;
+            color: var(--text-primary);
+        }
+
+        #quizScreen .option {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.6), rgba(15, 23, 42, 0.6));
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        #quizScreen .option:hover {
+            background: linear-gradient(145deg, rgba(6, 182, 212, 0.15), rgba(139, 92, 246, 0.1));
+            border-color: var(--secondary);
+            box-shadow: 0 5px 15px rgba(6, 182, 212, 0.2);
+            transform: translateX(8px);
+        }
+
+        #quizScreen .option.selected {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.25), rgba(139, 92, 246, 0.15));
+            border-color: var(--secondary);
+            box-shadow: 0 5px 20px rgba(6, 182, 212, 0.3);
+        }
+
+        #quizScreen .progress {
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--accent) 100%);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ========== MAIN PLATFORM ========== -->
+    <div id="mainPlatform">
+        <div class="floating-elements">
+            <div class="floating-element" style="width: 80px; height: 80px; top: 10%; left: 10%; animation-delay: 0s;">
+            </div>
+            <div class="floating-element" style="width: 60px; height: 60px; top: 60%; left: 80%; animation-delay: 2s;">
+            </div>
+            <div class="floating-element"
+                style="width: 100px; height: 100px; top: 40%; left: 40%; animation-delay: 4s;"></div>
+            <div class="floating-element" style="width: 70px; height: 70px; top: 80%; left: 20%; animation-delay: 6s;">
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="card">
+                <div class="designer-credit">Mohamed Nasser Mohammed</div>
+                
+                <button id="themeSwitcher" class="theme-switcher-btn" title="Toggle Light/Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+
+                <div class="timer-container" id="timerContainer" style="display: none;">
+                    <i class="fas fa-clock"></i> Time Remaining: <span id="timerDisplay">00:00</span>
+                </div>
+
+                <!-- LOGIN SCREEN -->
+                <div id="loginScreen" class="screen active">
+                    <div class="login-header">
+                        <div class="login-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h1>Exams System</h1>
+                        <div class="subject-title">Interactive Assessment Platform</div>
+                    </div>
+
+                    <div class="login-box">
+                        <div class="form-group">
+                            <label for="username"><i class="fas fa-user"></i> Your Name</label>
+                            <input type="text" id="username" placeholder="Enter your full name">
+                        </div>
+
+                        <button id="loginBtn" class="btn">
+                            Start
+                        </button>
+
+                        <div id="loginError"
+                            style="display:none;color:#ff4d4f;text-align:center;margin-top:10px;font-size:0.95em;">
+                            Please enter your name (at least 4 characters).</div>
+                    </div>
+
+                </div>
+
+                <!-- SUBJECT SELECTION SCREEN -->
+                <div id="subjectScreen" class="screen">
+                    <div class="login-header">
+                        <div class="login-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h2>Welcome, <span id="userNameSubject"></span>!</h2>
+                        <div class="subject-title">Select the subject you want to test yourself in</div>
+                    </div>
+
+                    <div class="subject-selector" id="subjectSelector">
+                        <div class="subject-btn active" data-subject="evidence">
+                            <div class="subject-icon">
+                                <i class="fas fa-gavel"></i>
+                            </div>
+                            <div class="arabic-text">قانون الإثبات</div>
+                        </div>
+                        <div class="subject-btn" data-subject="eu">
+                            <div class="subject-icon">
+                                <i class="fas fa-landmark"></i>
+                            </div>
+                            <div>European Union Law</div>
+                        </div>
+                        <div class="subject-btn" data-subject="researchanalysis">
+                            <div class="subject-icon">
+                                <i class="fas fa-magnifying-glass"></i>
+                            </div>
+                            <div class="arabic-text">مهارات البحث والتحليل</div>
+                        </div>
+                        <div class="subject-btn" data-subject="politicalscience">
+                            <div class="subject-icon">
+                                <i class="fas fa-building-columns"></i>
+                            </div>
+                            <div class="arabic-text">مقدمة العلوم السياسيه</div>
+                        </div>
+                    </div>
+
+                    <button id="selectSubjectBtn" class="btn">
+                        <i class="fas fa-arrow-right"></i> Proceed to Exam Selection
+                    </button>
+
+                    <button id="viewStatsBtn" class="btn"
+                        style="background: linear-gradient(135deg, var(--primary), var(--secondary));">
+                        <i class="fas fa-chart-bar"></i> View Statistics
+                    </button>
+
+                    <button id="backToLoginBtn" class="btn" style="background: linear-gradient(135deg, #555, #777);">
+                        <i class="fas fa-sign-out-alt"></i> Back to Login
+                    </button>
+                </div>
+
+                <!-- EXAM SELECTION SCREEN -->
+                <div id="welcomeScreen" class="screen">
+                    <button id="backToSubjectBtn" class="back-btn">
+                        <i class="fas fa-arrow-left"></i> Back to Subject Selection
+                    </button>
+
+                    <div class="login-header">
+                        <h2><span id="userNameWelcome"></span></h2>
+                        <div class="subject-title" id="selectedSubjectText">Select the exam you want to start</div>
+                    </div>
+
+                    <div class="subject-selector" id="welcomeQuizSelector">
+                        <!-- Will be populated dynamically -->
+                    </div>
+
+                    <button id="startQuizBtn" class="btn">
+                        <i class="fas fa-play"></i> Start Selected Exam
+                    </button>
+                </div>
+
+                <!-- EXAM SCREEN -->
+                <div id="quizScreen" class="screen">
+                    <div class="subject-title" id="welcomeMessage">
+                        <i class="fas fa-user-graduate"></i> You are answering as: <span id="userName"></span>
+                    </div>
+
+                    <div class="quiz-info">
+                        <span id="quizTitle">Exam Title</span>
+                        <span id="questionNumber">Question 1 of 10</span>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress" id="progressBar"></div>
+                    </div>
+
+                    <div class="question-container">
+                        <div class="question-text" id="questionText"></div>
+                        <div class="options-container" id="optionsContainer"></div>
+                    </div>
+
+                    <div class="navigation">
+                        <button id="prevBtn" class="btn">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button id="nextBtn" class="btn">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Results section -->
+                    <div class="results-summary" id="resultsSummary" style="display: none;">
+                        <div class="login-header">
+                            <div class="login-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Exam Results Summary</h3>
+                            <div class="score-display" id="scoreDisplay"></div>
+                            <div class="subject-title" id="scoreText"></div>
+                        </div>
+
+                        <div class="subject-title">
+                            <div id="correctAnswers"></div>
+                            <div id="incorrectAnswers"></div>
+                        </div>
+
+                        <div class="review-container" id="reviewContainer"></div>
+
+                        <button id="backToQuizzesBtn" class="btn">
+                            <i class="fas fa-redo"></i> Back to Exam Selection
+                        </button>
+
+                        <button id="viewStatsFromResultsBtn" class="btn"
+                            style="background: linear-gradient(135deg, var(--primary), var(--secondary));">
+                            <i class="fas fa-chart-bar"></i> View Statistics
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STATISTICS SCREEN -->
+                <div id="statsScreen" class="screen">
+                    <button id="backToLoginFromStatsBtn" class="back-btn">
+                        <i class="fas fa-arrow-left"></i> Back to Login
+                    </button>
+
+                    <div class="login-header">
+                        <div class="login-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h2>Statistics</h2>
+                        <div class="subject-title">Your performance overview</div>
+                    </div>
+
+                    <div class="stats-grid" id="statsGrid">
+                        <!-- Will be populated dynamically -->
+                    </div>
+
+                    <div class="stats-history">
+                        <h3 style="margin-bottom: 15px; color: var(--secondary);">Recent Exams</h3>
+                        <div id="historyList">
+                            <!-- Will be populated dynamically -->
+                        </div>
+                    </div>
+
+                    <button id="clearStatsBtn" class="btn"
+                        style="background: linear-gradient(135deg, var(--accent), #7F8C8D);">
+                        <i class="fas fa-trash"></i> Clear All Statistics
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Islamic audio -->
+        <audio id="islamicAudio" preload="auto">
+            <source src="https://everyayah.com/Mohamed/Abdul_Basit_Murattal_64kbps/001001.mp3" type="audio/mpeg">
+            <source src="https://www.islamicfinder.org/audio/bismillah.ogg" type="audio/ogg">
+        </audio>
+    </div>
+
+    <script>
+        // ========== THEME SWITCHER =========
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.body.className = savedTheme + '-mode';
+            updateThemeButton();
+        }
+
+        function updateThemeButton() {
+            const btn = document.getElementById('themeSwitcher');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            btn.innerHTML = isDarkMode ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        }
+
+        function toggleTheme() {
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            if (isDarkMode) {
+                document.body.classList.remove('dark-mode');
+                document.body.classList.add('light-mode');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.body.classList.remove('light-mode');
+                document.body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark');
+            }
+            updateThemeButton();
+        }
+
+        // ========== PLATFORM CODE ==========
+        function initializePlatform() {
+            const examData = {
+                evidence: {
+                    quiz1: { title: "الامتحان الأول", questions: [] },
+                    quiz2: { title: "الامتحان الثاني", questions: [] },
+                    quiz3: { title: "الامتحان الثالث", questions: [] }
+                },
+                eu: {
+                    quiz1: { title: "الامتحان الأول", questions: [] },
+                    quiz2: { title: "الامتحان الثاني", questions: [] },
+                    quiz3: { title: "الامتحان الثالث", questions: [] }
+                },
+                researchanalysis: {
+                    quiz1: { title: "مهارات البحث والتحليل - صح/خطأ (1)", questions: [] },
+                    quiz2: { title: "مهارات البحث والتحليل - صح/خطأ (2)", questions: [] },
+                    quiz3: { title: "مهارات البحث والتحليل - صح/خطأ (3)", questions: [] },
+                    quiz4: { title: "مهارات البحث والتحليل - اختيار (1)", questions: [] },
+                    quiz5: { title: "مهارات البحث والتحليل - اختيار (2)", questions: [] },
+                    quiz6: { title: "مهارات البحث والتحليل - كل الأسئلة", questions: [] }
+                },
+                politicalscience: {
+                    quiz1: { title: "Exam 1", questions: [] },
+                    quiz2: { title: "Exam 2", questions: [] },
+                    quiz3: { title: "Exam 3", questions: [] },
+                    quiz4: { title: "Exam 4", questions: [] },
+                    quiz5: { title: "Exam 5 - All Questions", questions: [] }
+                },
+
+            };
+
+            let currentUser = null;
+            let currentSubject = "evidence";
+            let currentQuiz = "quiz1";
+            let currentQuestionIndex = 0;
+            let userAnswers = {};
+            let quizResults = {};
+            let shuffledQuestions = {};
+            let timer;
+            let totalTimeLeft = 0;
+            let userName = "";
+            let timeUp = false;
+
+            const EVIDENCE_LAW_TEST_BANK_URL = "https://drive.google.com/uc?export=download&id=1jKhoXp_WPzzbM9XD4PaGtguYvVaaLMCQ";
+            const EU_LAW_TEST_BANK_URL = "https://drive.google.com/uc?export=download&id=1TQO4GLGfgRJJTV_8gF9nbO1XXDE_65so";
+            const POLITICAL_SCIENCE_TEST_BANK_URL = "https://drive.google.com/uc?export=download&id=1kRoWXDwC53CzFBm60wr8VM1vMYjzNAPN";
+
+            const loginScreen = document.getElementById('loginScreen');
+            const subjectScreen = document.getElementById('subjectScreen');
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            const quizScreen = document.getElementById('quizScreen');
+            const statsScreen = document.getElementById('statsScreen');
+            const loginBtn = document.getElementById('loginBtn');
+            const usernameInput = document.getElementById('username');
+            const loginError = document.getElementById('loginError');
+            const userNameSubject = document.getElementById('userNameSubject');
+            const userNameWelcome = document.getElementById('userNameWelcome');
+            const selectedSubjectText = document.getElementById('selectedSubjectText');
+            const welcomeMessage = document.getElementById('welcomeMessage');
+            const userNameSpan = document.getElementById('userName');
+            const quizTitle = document.getElementById('quizTitle');
+            const questionNumber = document.getElementById('questionNumber');
+            const progressBar = document.getElementById('progressBar');
+            const questionText = document.getElementById('questionText');
+            const optionsContainer = document.getElementById('optionsContainer');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const subjectSelector = document.getElementById('subjectSelector');
+            const welcomeQuizSelector = document.getElementById('welcomeQuizSelector');
+            const resultsSummary = document.getElementById('resultsSummary');
+            const scoreText = document.getElementById('scoreText');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const correctAnswers = document.getElementById('correctAnswers');
+            const incorrectAnswers = document.getElementById('incorrectAnswers');
+            const reviewContainer = document.getElementById('reviewContainer');
+            const selectSubjectBtn = document.getElementById('selectSubjectBtn');
+            const startQuizBtn = document.getElementById('startQuizBtn');
+            const backToQuizzesBtn = document.getElementById('backToQuizzesBtn');
+            const backToSubjectBtn = document.getElementById('backToSubjectBtn');
+            const timerContainer = document.getElementById('timerContainer');
+            const timerDisplay = document.getElementById('timerDisplay');
+            const viewStatsBtn = document.getElementById('viewStatsBtn');
+            const viewStatsFromResultsBtn = document.getElementById('viewStatsFromResultsBtn');
+            const backToLoginBtn = document.getElementById('backToLoginBtn');
+            const backToLoginFromStatsBtn = document.getElementById('backToLoginFromStatsBtn');
+            const statsGrid = document.getElementById('statsGrid');
+            const historyList = document.getElementById('historyList');
+            const clearStatsBtn = document.getElementById('clearStatsBtn');
+            const islamicAudio = document.getElementById('islamicAudio');
+
+            function playIslamicAudio() {
+                try {
+                    islamicAudio.currentTime = 0;
+                    islamicAudio.volume = 0.3;
+                    islamicAudio.play().catch(e => {
+                        console.log("Audio play failed:", e);
+                        if ('speechSynthesis' in window) {
+                            const msg = new SpeechSynthesisUtterance("بسم الله الرحمن الرحيم");
+                            msg.lang = 'ar-SA';
+                            msg.rate = 0.8;
+                            msg.volume = 0.3;
+                            window.speechSynthesis.speak(msg);
+                        }
+                    });
+                } catch (e) {
+                    console.log("Audio error:", e);
+                }
+            }
+
+            async function loadAllQuestions() {
+                console.log("Loading all exam questions...");
+
+                const makeMCQ = (text, options, correctAnswer) => ({ text, type: "multiple", options, correctAnswer });
+                const makeTF = (text, correctAnswer) => ({ text, type: "truefalse", options: ["True", "False"], correctAnswer });
+                const shuffleQuestionsList = (questions) => {
+                    const shuffled = [...questions];
+                    for (let index = shuffled.length - 1; index > 0; index--) {
+                        const randomIndex = Math.floor(Math.random() * (index + 1));
+                        [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
+                    }
+                    return shuffled;
+                };
+
+                const evidenceMCQ = [
+                    // Topic 2: Subject of evidence
+                    makeMCQ("What is the subject of evidence?", ["Law.", "Legal Facts.", "The judge's opinion.", "The public order."], 1),
+                    makeMCQ("Which of the following is considered an exception to the rule that law should not be a subject of evidence?", ["Local customs or habits.", "The judge's personal opinions.", "The public order.", "None of the above."], 0),
+                    makeMCQ("Why is law not considered a subject of evidence?", ["The judge is not obligated to follow the law.", "It is the judge's responsibility to know the rules of law.", "The law itself is evidence in all cases.", "All of the above."], 1),
+                    // Topic 3: Terms of the subject of evidence
+                    makeMCQ("Which of the following is a condition for evidence to be admissible in court?", ["The facts should be impossible to prove.", "The facts must be admissible to prove.", "The facts must be irrelevant to the case.", "All of the above."], 1),
+                    makeMCQ("Which type of facts is inadmissible as evidence?", ["A fact related to contradicting public order.", "A fact that is disputed.", "A fact that supports the plaintiff's claim.", "A fact that is directly relevant to the dispute."], 0),
+                    makeMCQ("Who determines the relevancy of evidence in court?", ["The plaintiff.", "The defendant.", "The judge.", "The jury."], 2),
+                    makeMCQ("What is the role of the judge in relation to evidence?", ["To ignore the evidence presented.", "To determine its admissibility and relevance.", "To decide which party is wrong.", "All of the above."], 1),
+                    // Topic 4: Types or Classifications of Evidence
+                    makeMCQ("What type of evidence refers to material objects presented in court?", ["Real Evidence.", "Documentary Evidence.", "Indirect Evidence.", "Testimonial Evidence."], 0),
+                    makeMCQ("Which evidence can include photocopies or transcripts?", ["Primary Evidence.", "Secondary Evidence.", "Testimonial Evidence.", "Direct Evidence."], 1),
+                    makeMCQ("Which evidence requires logical inferences to establish a connection to a fact?", ["Direct Evidence.", "Indirect Evidence.", "Real Evidence.", "Documentary Evidence."], 1),
+                    makeMCQ("Which of the following is an example of indirect evidence?", ["Eyewitness testimony.", "A signed contract.", "A fingerprint at the crime scene.", "All of the above."], 2),
+                    makeMCQ("A signed contract is considered:", ["Primary Evidence.", "Real Evidence.", "Documentary Evidence.", "All of the above."], 3),
+                    // Topic 5: Burden of Evidence
+                    makeMCQ("Which principle ensures that evidence presented by one party must be shown to the other party for review?", ["The principle of prohibition of self-created evidence.", "The principle of confrontation with evidence.", "The principle of forcing a party to provide evidence.", "The principle of commercial books as proof."], 1),
+                    makeMCQ("Under which circumstance can a party be asked to provide documents?", ["When the document is not related to the case.", "When the document is not related to both parties.", "When the document is shared between the two parties.", "All of the above."], 2),
+                    makeMCQ("Which of the following is not considered valid evidence?", ["Documents shared between business partners.", "Evidence created by one party themselves.", "Commercial books used by merchants.", "All of the above."], 1),
+                    // Topic 6: Official documents
+                    makeMCQ("An official document must be issued by:", ["Any citizen.", "One of the parties.", "Government institution.", "A public employee within his authority."], 3),
+                    makeMCQ("What happens if an official document lacks one of the official terms?", ["It becomes invalid.", "It is still considered official.", "It is no longer valid as evidence.", "It becomes a customary document."], 3),
+                    makeMCQ("What condition must an official copy meet to be valid evidence?", ["To be a written or photographic copy.", "To be conforming to the original.", "To be undisputed.", "All of the above."], 1),
+                    makeMCQ("Which of the following is always associated with official documents?", ["They must be handwritten.", "They must follow legal procedures.", "They require no verification.", "None of the above."], 1)
+                ];
+
+                const evidenceTF = [
+                    // Topic 2: Subject of evidence
+                    makeTF("The subject of evidence refers to facts that prove the existence of a right.", 0),
+                    makeTF("A contract of sale can be used as evidence to prove a property right.", 0),
+                    makeTF("The law is considered part of evidence in legal proceedings.", 1),
+                    makeTF("It is the judge's role to know the rules of law and apply them.", 0),
+                    makeTF("Local customs or habits can be used as exceptions in evidence.", 0),
+                    makeTF("The foreign rule of law is not an exception in evidence.", 1),
+                    // Topic 3: Terms of the subject of evidence
+                    makeTF("The plaintiff is only required to prove disputed facts.", 0),
+                    makeTF("The judge plays an important role in observing the production and effect of evidence.", 0),
+                    makeTF("The fact that the plaintiff wants to prove as evidence should always be admissible in court.", 0),
+                    makeTF("Facts that contradict public order can be admissible as evidence.", 1),
+                    makeTF("The judge has the authority to decide whether a fact is related to the dispute.", 0),
+                    makeTF("Evidence can be produced even if it does not help in deciding the case.", 1),
+                    // Topic 4: Types or Classifications of Evidence
+                    makeTF("Direct evidence requires inferences to connect the evidence to the fact.", 1),
+                    makeTF("Primary evidence includes documents that have been modified or altered.", 1),
+                    makeTF("A signed contract is considered primary evidence of an agreement.", 0),
+                    makeTF("Secondary evidence is always more reliable than primary evidence.", 1),
+                    makeTF("Documentary evidence includes both written and recorded materials.", 0),
+                    makeTF("Testimonial evidence is based on material objects presented in court.", 1),
+                    makeTF("Direct evidence can be considered the strongest form of evidence in a case.", 0),
+                    makeTF("Secondary evidence is used only when the primary evidence is unavailable or destroyed.", 0),
+                    // Topic 5: Burden of Evidence
+                    makeTF("The party that brings the case always bears the burden of evidence throughout the trial.", 1),
+                    makeTF("The principle of confrontation with evidence means that evidence must not be shared with the other party.", 1),
+                    makeTF("Evidence that is created by one party themselves and used against the other party holds no legal value.", 0),
+                    makeTF("A party can force the other party to provide any documents they possess that are relevant to the case.", 1),
+                    makeTF("The burden of evidence can never shift from one party to another during a trial.", 1),
+                    makeTF("Commercial books can be used as proof for merchants regarding what they have provided to their clients.", 0),
+                    makeTF("If the law allows, a party can be required to provide or deliver a document in the case.", 0),
+                    makeTF("A person can create their own evidence and use it against another party.", 1),
+                    makeTF("The principle of confrontation with evidence requires that evidence presented by one party must be shown to the other party for review.", 0),
+                    makeTF("A party cannot be forced to provide shared documents between them, such as those in a business partnership, as evidence in the case.", 1),
+                    // Topic 6: Official documents
+                    makeTF("Official documents must be issued by any employee regardless of their authority.", 1),
+                    makeTF("Official documents must follow legal procedures to be valid.", 0),
+                    makeTF("Any handwritten document is automatically considered an official document.", 1),
+                    makeTF("Official documents can serve as evidence unless fraud or falsification is discovered by legal means.", 0),
+                    makeTF("An official document signed outside the competence of a public employee is still considered official.", 1),
+                    makeTF("If an official document lacks any of the required terms, it remains official.", 1),
+                    makeTF("Customary documents are written by public employees.", 1),
+                    makeTF("The validity of an official document cannot be doubted.", 1),
+                    makeTF("A copy that conforms to the original official document can be accepted as valid evidence.", 0),
+                    makeTF("If the original official document does not exist, a certified copy can still be used as valid evidence.", 0)
+                ];
+
+                examData.evidence.quiz1.questions = [...shuffleQuestionsList(evidenceMCQ.slice(0, 9)), ...shuffleQuestionsList(evidenceTF.slice(0, 20))];
+                examData.evidence.quiz2.questions = [...shuffleQuestionsList(evidenceMCQ.slice(9, 19)), ...shuffleQuestionsList(evidenceTF.slice(20, 40))];
+                examData.evidence.quiz3.questions = [...shuffleQuestionsList(evidenceMCQ), ...shuffleQuestionsList(evidenceTF)];
+
+                const euQuiz5MCQ = [
+                    makeMCQ("The European Central Bank is responsible for conducting the............ policy for the euro area.", ["Cultural", "social", "monetary", "none of the above"], 2),
+                    makeMCQ("The European Central Bank maintains ........... stability in the euro area by setting interest rates.", ["price", "Social", "cultural", "none of the above"], 0),
+                    makeMCQ("The European Central Bank manages the euro area's foreign Currency.........", ["debate", "meetings", "reserves", "none of the above"], 2),
+                    makeMCQ("The European Central Bank manages the regulation of........by National Central Banks", ["financial services", "meetings", "reserves", "none of the above"], 0),
+                    makeMCQ("The European Central Bank………the Production of euro banknotes by Countries in the euro area.", ["prevents", "authorizes", "prohibits", "none of the above"], 1),
+                    makeMCQ("The European Central Bank doesn't provide any financial services such as Loans or bank accounts as it is not a ...... bank.", ["commercial", "social", "industrial", "none of the above"], 0),
+                    makeMCQ("The European Central Bank doesn't have responsibility for Consumer Protection or......as these are regulated by national laws.", ["loans", "bank accounts", "anti-money laundering", "none of the above"], 2)
+                ];
+
+                const euQuiz5TF = [
+                    makeTF("The Court of Justice of The European Union was first Created in 1974.", 1),
+                    makeTF("The Court of Justice of The European Union Comprises 3 branches.", 1),
+                    makeTF("The Court of Justice and The General Court form The Court of Justice of The European Union.", 0),
+                    makeTF("The Court of Justice is responsible for dealing with actions brought by EU citizens.", 1),
+                    makeTF("The Court of Justice is composed of 27 Judges (one from each EU Country).", 0),
+                    makeTF("The decisions of The General Court Can be appealed to The Court of Justice but only on a point of law.", 0),
+                    makeTF("The European Central Bank is the Central bank for the euro area.", 0)
+                ];
+
+                const euQuiz6MCQ = [
+                    makeMCQ("Article 2 of Treaty of Lisbon of 2007 sets out the aim of the European Union that is to...... peace, its values and the wellbeing of its peoples.", ["prevent", "promote", "prohibit", "none of the above"], 1),
+                    makeMCQ("According to Treaty of Lisbon, The European Union shall establish an......market.", ["internal", "external", "international", "none of the above"], 0),
+                    makeMCQ("According to Treaty of Lisbon, The European Union shall Combat the social .....", ["solidarity", "equality", "exclusion", "none of the above"], 2),
+                    makeMCQ("According to Treaty of Lisbon, The European Union shall.....economic, social and territorial Cohesion and solidarity among member states.", ["destroy", "promote", "finish", "none of the above"], 1),
+                    makeMCQ("According to Treaty of Lisbon, The European Union shall establish an economic and monetary Union whose Currency is...........", ["the euro", "the US dollar", "the Saudi Riyal", "none of the above"], 0),
+                    makeMCQ("National security remains the sole responsibility of...........", ["each member state", "the European Union", "the European Commission", "none of the above"], 0),
+                    makeMCQ("Competences not Conferred upon the union remain with...........", ["The European Union", "The member states", "The European Parliament", "none of the above"], 1)
+                ];
+
+                const euQuiz6TF = [
+                    makeTF("The European Union is based on the rule of Law.", 0),
+                    makeTF("The rule of law means that every action taken by the EU is not founded on treaties that have been approved by all EU member states.", 1),
+                    makeTF("If a policy area is cited in a treaty, the Commission cannot propose a Law in that area.", 1),
+                    makeTF("The treaty is a binding agreement between EU member states.", 0),
+                    makeTF("Treaties are amended to make the EU Less efficient and transparent.", 1),
+                    makeTF("Under the treaties, EU institutions can adopt Legislation which the member states don't implement.", 1),
+                    makeTF("Treaty of Lisbon clarifies what powers belong to the European Union.", 0)
+                ];
+
+                const euQuiz7MCQ = [
+                    makeMCQ("The Court of Justice........EU Law to make sure it is applied in the same way in all EU Countries.", ["interprets", "cancels", "annuls", "none of the above"], 0),
+                    makeMCQ("The Court of Justice Settles legal disputes between EU........... and EU institutions.", ["commission", "courts", "governments", "none of the above"], 2),
+                    makeMCQ("Individuals, Companies or organizations Can also..... Cases before the Court if they feel that their rights have been infringed by an EU institution.", ["cancel", "bring", "suspend", "none of the above"], 1),
+                    makeMCQ("Action For failure to fulfil an obligation is brought against EU governments for not........EU Law.", ["interpreting", "applying", "destroying", "none of the above"], 1),
+                    makeMCQ("If the Country is found at fault, it must put things right...........", ["after a while", "at once", "at fault", "none of the above"], 1),
+                    makeMCQ("The Court of Justice investigates the allegations and gives its...........", ["Judgment", "thanks", "greetings", "none of the above"], 0),
+                    makeMCQ("Action for Annulment is started against EU Laws thought to ...........the EU Treaties or fundamental rights.", ["go with", "match", "Violate", "none of the above"], 2)
+                ];
+
+                const euQuiz7TF = [
+                    makeTF("Judges in the domestic Courts of EU member states are at the same time European Judges.", 0),
+                    makeTF("Judges in the domestic Courts of EU member States apply only the domestic Law.", 1),
+                    makeTF("The final word on the interpretation of EU Law lies with the domestic Courts.", 1),
+                    makeTF("European Union Law must be applied by the domestic Judge because it enjoys precedence over internal Law.", 0),
+                    makeTF("Any Conflicting provision of national law to EU Law is applicable.", 1),
+                    makeTF("Both the European Union and each member state have their own Judicial System.", 0),
+                    makeTF("National Courts may enforce a national law if it is not Compliant with EU regulation.", 1)
+                ];
+
+                const euQuiz8MCQ = [
+                    makeMCQ("The EU internal market Law refers to the Laws relating to the ...... which exists between EU Countries.", ["American market", "single market", "African market", "none of the above"], 1),
+                    makeMCQ("In the internal market of The European Union, the free movement of goods, services, Capital and ...... is assured.", ["animals", "money", "persons", "none of the above"], 2),
+                    makeMCQ("In the internal market of The European Union, citizens are ...... to Live, work, study or do business.", ["not free", "free", "restricted", "none of the above"], 1),
+                    makeMCQ("The Internal Market Information System is a ...... public Service developed by the Commission.", ["prepaid", "non-existent", "free", "none of the above"], 2),
+                    makeMCQ("The Internal Market Information System is available in all EU...........", ["Languages", "Cultures", "Capitals", "None of the above"], 0),
+                    makeMCQ("Agreement on The European Economic Area of 1994 aims to ............ a Continuous and balanced strengthening of trade and economic growth.", ["decrease", "reduce", "promote", "none of the above"], 2),
+                    makeMCQ("The Capital Markets Union Action Plan is built around........... principles.", ["four", "three", "five", "none of the above"], 1)
+                ];
+
+                const euQuiz8TF = [
+                    makeTF("The internal market of The European Union is a single market in which the free movement of goods, Services, Capital and persons is not assured.", 1),
+                    makeTF("The internal market of The European Union was created in 1993.", 0),
+                    makeTF("The single market of The European Union has reduced many trade barriers between EU Countries.", 0),
+                    makeTF("European Union Standardization plays a Leading role in its internal market by outlining how the EU standards setting process operates.", 0),
+                    makeTF("European Union Standardization doesn't simplify and adapt the Legislative framework.", 1),
+                    makeTF("Internal Market Information System (IMI) is not a secure internet application.", 1),
+                    makeTF("Internal Market Information System (IMI) doesn't allow national, regional and local authorities to Communicate quickly with their Counterparts in the European Union.", 1)
+                ];
+
+                examData.eu.quiz1.questions = [...shuffleQuestionsList([...euQuiz5MCQ, ...euQuiz6MCQ]), ...shuffleQuestionsList([...euQuiz5TF, ...euQuiz6TF])];
+                examData.eu.quiz2.questions = [...shuffleQuestionsList([...euQuiz7MCQ, ...euQuiz8MCQ]), ...shuffleQuestionsList([...euQuiz7TF, ...euQuiz8TF])];
+                examData.eu.quiz3.questions = [...shuffleQuestionsList([...euQuiz5MCQ, ...euQuiz6MCQ, ...euQuiz7MCQ, ...euQuiz8MCQ]), ...shuffleQuestionsList([...euQuiz5TF, ...euQuiz6TF, ...euQuiz7TF, ...euQuiz8TF])];
+
+                function parseTqipText(text) {
+                    const lines = text.replace(/\r\n/g, "\n").split("\n");
+                    const tf = [];
+                    const mcq = [];
+
+                    const parseTfToken = (tokenRaw) => {
+                        const token = (tokenRaw || "").trim();
+                        const tokenLower = token.toLowerCase();
+                        const isArabic = token === "صح" || token === "خطأ";
+                        const isTrue = tokenLower === "true" || token === "صح";
+                        const options = isArabic ? ["صح", "خطأ"] : ["True", "False"];
+                        return { options, correctAnswer: isTrue ? 0 : 1 };
+                    };
+
+                    // Format 1: "Question ... * Answer: True/False/صح/خطأ"
+                    for (const line of lines) {
+                        const m = line.match(/^\s*(.+?)\s*\*\s*Answer:\s*(True|False|صح|خطأ)\s*$/i);
+                        if (!m) continue;
+                        const parsed = parseTfToken(m[2]);
+                        tf.push({ text: m[1].trim(), type: "truefalse", options: parsed.options, correctAnswer: parsed.correctAnswer });
+                    }
+
+                    // Format 2: two lines: question then "Answer: True/False/صح/خطأ"
+                    for (let i = 0; i < lines.length - 1; i++) {
+                        const q = lines[i].trim();
+                        if (!q) continue;
+                        if (/^\s*(true\s*or\s*false|true\/false|multiple\s*choice)\s*questions\s*$/i.test(q)) continue;
+                        const ans = lines[i + 1].trim().match(/^Answer:\s*(True|False|صح|خطأ)\s*$/i);
+                        if (!ans) continue;
+                        if (tf.some(existing => existing.text === q)) continue;
+                        const parsed = parseTfToken(ans[1]);
+                        tf.push({ text: q, type: "truefalse", options: parsed.options, correctAnswer: parsed.correctAnswer });
+                        i++;
+                    }
+
+                    // Format 3: "Question: ..." then "Answer: TRUE/FALSE"
+                    for (let i = 0; i < lines.length - 1; i++) {
+                        const qMatch = lines[i].trim().match(/^Question:\s*(.+?)\s*$/i);
+                        if (!qMatch) continue;
+                        const ans = lines[i + 1].trim().match(/^Answer:\s*(True|False|TRUE|FALSE|صح|خطأ)\s*$/i);
+                        if (!ans) continue;
+                        const questionText = qMatch[1].trim();
+                        if (!questionText) continue;
+                        if (tf.some(existing => existing.text === questionText)) continue;
+                        const parsed = parseTfToken(ans[1]);
+                        tf.push({ text: questionText, type: "truefalse", options: parsed.options, correctAnswer: parsed.correctAnswer });
+                        i++;
+                    }
+
+                    for (let i = 0; i < lines.length; i++) {
+                        if (!/^\s*\d+\s*-\s*/.test(lines[i])) continue;
+                        const question = lines[i].replace(/^\s*\d+\s*-\s*/, "").trim();
+                        const options = [];
+                        let answerText = null;
+                        for (let j = i + 1; j < lines.length; j++) {
+                            const raw = lines[j].trim();
+                            if (!raw) continue;
+                            const ans = raw.match(/^Answer:\s*(.+?)\s*$/i);
+                            if (ans) {
+                                answerText = ans[1].trim();
+                                i = j;
+                                break;
+                            }
+                            if (/^\s*\d+\s*-\s*/.test(lines[j])) break;
+                            options.push(raw);
+                        }
+                        if (options.length >= 2 && answerText) {
+                            const normalized = options.map(o => o.trim().toLowerCase());
+                            const answerIndex = normalized.indexOf(answerText.toLowerCase());
+                            mcq.push({ text: question, type: "multiple", options: options.slice(0, 4), correctAnswer: Math.max(0, answerIndex) });
+                        }
+                    }
+
+                    // MCQ Format: "Question: ..." then "a) ... b) ... c) ... d) ..." (optional "Answer: ...")
+                    for (let i = 0; i < lines.length; i++) {
+                        const qMatch = lines[i].trim().match(/^Question:\s*(.+?)\s*$/i);
+                        if (!qMatch) continue;
+                        const questionText = qMatch[1].trim();
+                        if (!questionText) continue;
+                        const options = [];
+                        let answerToken = null;
+
+                        for (let j = i + 1; j < lines.length; j++) {
+                            const raw = lines[j].trim();
+                            if (!raw) continue;
+                            if (/^Question:\s*/i.test(raw) || /^SECTION\s+[A-Z]/i.test(raw) || /^\s*\d+\s*-\s*/.test(raw)) {
+                                i = j - 1;
+                                break;
+                            }
+                            const ans = raw.match(/^Answer:\s*(.+?)\s*$/i);
+                            if (ans) {
+                                answerToken = ans[1].trim();
+                                i = j;
+                                break;
+                            }
+                            const opt = raw.match(/^[a-d]\)\s*(.+?)\s*$/i);
+                            if (opt) options.push(opt[1].trim());
+                        }
+
+                        if (options.length >= 2) {
+                            let correctAnswer = 0; // fallback if no answer provided
+                            if (answerToken) {
+                                const letter = answerToken.trim().match(/^([a-d])\)?/i);
+                                if (letter) correctAnswer = Math.max(0, "abcd".indexOf(letter[1].toLowerCase()));
+                                else {
+                                    const idx = options.map(o => o.toLowerCase()).indexOf(answerToken.toLowerCase());
+                                    if (idx >= 0) correctAnswer = idx;
+                                }
+                            }
+                            mcq.push({ text: questionText, type: "multiple", options: options.slice(0, 4), correctAnswer });
+                        }
+                    }
+
+                    return { tf, mcq };
+                }
+
+                // مهارات البحث والتحليل (loaded from file)
+                const raTFQuestions = [];
+                const raMCQQuestions = [];
+                try {
+                    const res = await fetch("research-analysis.txt", { cache: "no-cache" });
+                    if (res.ok) {
+                        const parsed = parseTqipText(await res.text());
+                        if (parsed.tf.length) raTFQuestions.splice(0, raTFQuestions.length, ...parsed.tf);
+                        if (parsed.mcq.length) raMCQQuestions.splice(0, raMCQQuestions.length, ...parsed.mcq);
+                    }
+                } catch (e) {
+                    console.log("Research & Analysis file load skipped:", e);
+                }
+
+                const raTfThird = Math.ceil(raTFQuestions.length / 3);
+                const raTf1 = raTFQuestions.slice(0, raTfThird);
+                const raTf2 = raTFQuestions.slice(raTfThird, raTfThird * 2);
+                const raTf3 = raTFQuestions.slice(raTfThird * 2);
+
+                const raMcqMid = Math.ceil(raMCQQuestions.length / 2);
+                const raMcq1 = raMCQQuestions.slice(0, raMcqMid);
+                const raMcq2 = raMCQQuestions.slice(raMcqMid);
+
+                examData.researchanalysis.quiz1.questions = raTf1;
+                examData.researchanalysis.quiz2.questions = raTf2;
+                examData.researchanalysis.quiz3.questions = raTf3;
+                examData.researchanalysis.quiz4.questions = raMcq1;
+                examData.researchanalysis.quiz5.questions = raMcq2;
+                examData.researchanalysis.quiz6.questions = [...raMcq1, ...raMcq2, ...raTf1, ...raTf2, ...raTf3];
+
+                // مقدمة العلوم السياسيه (ثابتة من المستخدم)
+                const psTFQuestions = [
+                    makeTF("Politics can happen in the workplace", 0),
+                    makeTF("Politics is the ongoing competition between people, usually in groups, to shape policy in their favor.", 0),
+                    makeTF("Aristo said it first and perhaps best: \"Man is by nature a political animal.\"", 0),
+                    makeTF("From the beginning of social life, mankind has lived under some form of authority.", 0),
+                    makeTF("The advantage of the biological approach is its simplicity", 0),
+                    makeTF("Psychological explanations of politics and obedience are not allied with biological theories", 1),
+                    makeTF("politics can happen in many more places.", 0),
+                    makeTF("According to the cultural approach, all human behavior is learned, bad behavior can be unlearned and society improved", 0),
+                    makeTF("Politics may seek to guide policy indirectly by shaping the beliefs and values of members of their society", 0),
+                    makeTF("An ideology is a set of ideas and beliefs aimed at improving society", 0),
+                    makeTF("Aristo said: \"Man is by nature a political animal.\"", 0),
+                    makeTF("Barack Obama supported modern Liberalism", 0),
+                    makeTF("Adam Smith argued that a nation's prosperity depends on production, not on the amount of gold and silver it has.", 0),
+                    makeTF("The disadvantage of the biological approach is its simplicity", 1),
+                    makeTF("The ideas of Edmund Burke (1729-1797) are often called \"classic conservatism.\"", 0),
+                    makeTF("Niccolò Machiavelli was the first to use the term \"state\" in political science", 0),
+                    makeTF("In medieval Europe, the modern concept of the state was fully developed", 1),
+                    makeTF("Government and state are exactly the same thing", 1),
+                    makeTF("The absence of any one element (population, territory, sovereignty, government) destroys the state", 0),
+                    makeTF("A society is more comprehensive and inclusive than a state", 0),
+                    makeTF("In a liberal democracy, the instruments of state power like the police and military have grown weaker", 1),
+                    makeTF("A nation is based on physical and political unity, while a state is based on psychological and cultural unity", 1),
+                    makeTF("A country having a flag and UN seat is enough to prove it’s an effective state", 1),
+                    makeTF("Effective states are usually democratic and collect high taxes", 0),
+                    makeTF("In weak states, crime often overlaps with politics", 0),
+                    makeTF("Failed states are defined by strong institutions and high law enforcement", 1),
+                    makeTF("Somalia is an example of a failed state", 0),
+                    makeTF("Unitary states allow significant autonomy to their local governments", 1),
+                    makeTF("In a federal system, first-order divisions (like U.S. states) cannot be erased by the central government", 0),
+                    makeTF("France is an example of a federal system", 1),
+                    makeTF("One reason for forming a federal system is to ensure national security", 0),
+                    makeTF("In federal systems, education is usually controlled by the central government", 1),
+                    makeTF("One disadvantage of federal systems is inconsistency in laws between regions", 0),
+                    makeTF("The United States has a unitary system where all laws are the same across states", 1),
+                    makeTF("A federal system can protect minority interests in diverse societies", 0),
+                    makeTF("In a unitary system, education policies can be controlled entirely by the central government", 0),
+                    makeTF("A unitary system provides more consistent national policies and laws", 0),
+                    makeTF("In a federal system, the central government makes all decisions for local regions", 1),
+                    makeTF("France is a typical example of a federal system", 1),
+                    makeTF("In a unitary system, local governments often have limited power", 0),
+                    makeTF("A key advantage of federalism is encouraging political participation at multiple levels", 0),
+                    makeTF("Federal systems are always faster in decision-making than unitary systems", 1),
+                    makeTF("A constitution is considered higher law that can be changed by an ordinary legislative act", 1),
+                    makeTF("All constitutions around the world follow a single universal definition", 1),
+                    makeTF("One function of a constitution is to define the boundaries of the political community", 0),
+                    makeTF("Constitutions typically include fundamental rights of citizens", 0),
+                    makeTF("Most constitutions ignore the identity and values of a nation", 1),
+                    makeTF("All constitutions are easily changed by a simple majority vote", 1),
+                    makeTF("A federal constitution may divide powers between central and regional governments", 0),
+                    makeTF("Constitutions never mention religion or the relationship between religion and state", 1),
+                    makeTF("A procedural constitution emphasizes national identity and shared societal goals", 1),
+                    makeTF("A prescriptive constitution includes ideological content and social aspirations", 0),
+                    makeTF("The Canadian constitution is an example of a procedural constitution", 0),
+                    makeTF("Constitutions always have clear legal force in their preambles", 1),
+                    makeTF("The U.S. Constitution uses a strict checks and balances system among branches of government", 0),
+                    makeTF("Most constitutions globally apply checks and balances like the U.S. Constitution", 1),
+                    makeTF("A constitution can help justify the legitimacy of a government, especially after a regime change", 0),
+                    makeTF("Constitutions never outline the division of power between national and regional governments", 1),
+                    makeTF("In prescriptive constitutions, there is an attempt to impose broad consensus on social goals", 0),
+                    makeTF("Russia’s 1993 constitution gives the parliament more power than the president", 1),
+                    makeTF("The executive is responsible for making laws and running elections", 1),
+                    makeTF("A nominal executive performs ceremonial duties without real power", 0),
+                    makeTF("The U.S. President is an example of a singular real executive", 0),
+                    makeTF("Switzerland has a plural executive where power is shared by a group", 0),
+                    makeTF("A colonial executive operates under the authority of the national legislature", 1),
+                    makeTF("In totalitarian states, executives can be removed by the people easily", 1),
+                    makeTF("The executive has both domestic and foreign responsibilities", 0),
+                    makeTF("Preparing the budget is a function of the judiciary", 1)
+                ];
+
+                const psMCQQuestions = [
+                    makeMCQ("Free competition encourages innovation and lowers prices, while government restrictions create inefficiencies according to", ["Classical Liberalism", "Modern Liberalism", "Conservatism", "Modern Conservatism"], 0),
+                    makeMCQ(".............believing that markets are always fair and self-correcting and that government regulations should be reduced", ["Classical Liberalism", "Modern Liberalism", "Conservatism", "Modern Conservatism"], 3),
+                    makeMCQ("...................allowing government intervention to protect workers and the economy.", ["Classical Liberalism", "Modern Liberalism", "Conservatism", "Modern Conservatism"], 1),
+                    makeMCQ("Human array themselves into ranks of leaders and followers, like all herd animals in ........... theory.", ["BIOLOGICAL", "PSYCHOLOGICAL", "CULTURAL", "RATIONAL"], 0),
+                    makeMCQ("People know what they want most of the time, and they have good reasons for doing what they do in.............", ["IRRATIONAL", "PSYCHOLOGICAL", "CULTURAL", "RATIONAL"], 3),
+                    makeMCQ("A more moderate form of socialism, called", ["Conservatism", "Modern Conservatism", "Social Democracy", "Socialism"], 2),
+                    makeMCQ("The most famous socialist thinker", ["Karl Marx", "Barack Obama", "Adam Smith", "Franklin"], 0),
+                    makeMCQ("Who was the first to use the term \"state\" in the field of political science?", ["Plato", "Aristotle", "Niccolò Machiavelli", "John Locke"], 2),
+                    makeMCQ("Which of the following is not one of the four essential elements of a state?", ["Territory", "Population", "Culture", "Sovereignty"], 2),
+                    makeMCQ("What distinguishes a state from a society?", ["The state is less organized", "The state lacks sovereignty", "The state has legal authority and sovereignty", "The society has a formal government"], 2),
+                    makeMCQ("Which element expresses the collective will of the population in a state?", ["Police", "Nation", "Government", "Culture"], 2),
+                    makeMCQ("What is the main difference between a nation and a state?", ["A state is natural, a nation is artificial", "A nation is psychological and cultural; a state is political and physical", "A nation is more powerful than a state", "A state doesn’t need people"], 1),
+                    makeMCQ("What happens if any one of the four elements of a state is missing?", ["The state still exists", "It becomes a nation", "The state is nullified", "It becomes a society"], 2),
+                    makeMCQ("According to the legalistic view, what defines a state?", ["Economic power", "Moral superiority", "Law-making authority", "Religious influence"], 2),
+                    makeMCQ("What is the correct order of the four basic elements of a state?", ["Government, Culture, Sovereignty, Population", "Population, Territory, Sovereignty, Government", "Police, Courts, President, Land", "Religion, Land, People, Language"], 1),
+                    makeMCQ("Which of the following is an example of an effective state?", ["Somalia", "Japan", "Nigeria", "Libya"], 1),
+                    makeMCQ("What is a common feature of weak states?", ["Strong law enforcement", "Stable democracy", "Overlap between politics and crime", "High taxation"], 2),
+                    makeMCQ("What describes a failed state?", ["High GDP", "Functional public services", "Presence of militias and no real government", "Organized elections"], 2),
+                    makeMCQ("In a unitary system, authority is:", ["Decentralized among local governments", "Shared equally with regions", "Concentrated in the capital", "Given to private corporations"], 2),
+                    makeMCQ("Which of the following is a pro of unitary systems?", ["Guaranteed local autonomy", "Uniform taxation and planning", "Fast-growing regional economies", "Local control over defense policy"], 1),
+                    makeMCQ("What makes federalism attractive for large or diverse countries?", ["It removes national government powers", "It eliminates the need for elections", "It protects local languages and cultures", "It discourages unity"], 2),
+                    makeMCQ("Which of the following powers is typically handled by the central government in a federal system?", ["Police", "Education", "Monetary policy", "Highways"], 2),
+                    makeMCQ("Why might a country choose a federal system?", ["To simplify laws for small populations", "To reduce diversity", "To balance power between central and local governments", "To remove state identities"], 2),
+                    makeMCQ("Which of the following countries is typically seen as federal?", ["Sweden", "Brazil", "Japan", "France"], 1),
+                    makeMCQ("What can be a disadvantage of excessive centralization in unitary systems?", ["Strong economic planning", "Lack of national unity", "Political alienation at the local level", "Rapid local development"], 2),
+                    makeMCQ("Which of the following is an advantage of a unitary system?", ["Greater local autonomy", "Uniform national laws", "Rapid regional reforms", "Multilevel political participation"], 1),
+                    makeMCQ("A disadvantage of the unitary system is:", ["Strong central leadership", "More public involvement", "Ignoring local needs", "Efficient planning"], 2),
+                    makeMCQ("Which country is described as a classic federal system?", ["France", "Japan", "United States", "China"], 2),
+                    makeMCQ("In the United States, which of the following is typically decided at the state level?", ["Military defense", "Foreign policy", "Education policies", "Currency design"], 2),
+                    makeMCQ("Which of the following is a pro of federalism?", ["Faster decision-making", "Complete national uniformity", "Encourages regional participation", "Centralized education"], 2),
+                    makeMCQ("What is a common challenge in federal systems?", ["Weak regional identities", "Limited diversity", "Conflicts between central and regional governments", "One-man rule"], 2),
+                    makeMCQ("In a unitary system, who usually controls education standards?", ["Local school districts", "Private companies", "National government", "International agencies"], 2),
+                    makeMCQ("Which of the following is an example of decentralization in a federal system?", ["The capital decides all policies", "States have no say in education", "States can create their own criminal laws", "Central government runs all schools"], 2),
+                    makeMCQ("One of the advantages of federalism in diverse societies is:", ["Enforcing one language", "Equal tax rates everywhere", "Respect for local cultures and identities", "One law for all states"], 2),
+                    makeMCQ("Which of the following best describes France’s political system?", ["A federal republic", "A constitutional monarchy", "A unitary republic", "A tribal confederation"], 2),
+                    makeMCQ("What is one of the key features of a constitution?", ["It is easily changed by any law", "It applies only to political leaders", "It defines the basic structure of government", "It avoids dealing with citizen rights"], 2),
+                    makeMCQ("Which of the following is not typically included in a constitution?", ["National anthem", "Price of goods", "Citizens’ rights", "Government structure"], 1),
+                    makeMCQ("A constitution that divides powers between different levels of government is:", ["Unitary", "Absolute", "Federal", "Traditional"], 2),
+                    makeMCQ("Which right is fundamental in most democratic constitutions?", ["Right to luxury goods", "Freedom of thought and speech", "Right to rule", "Right to unlimited wealth"], 1),
+                    makeMCQ("What do constitutional preambles usually include?", ["Recipes", "Shared national values", "Tax calculations", "Lists of political parties"], 1),
+                    makeMCQ("What mechanism is commonly used to change a constitution?", ["A normal executive order", "A social media poll", "A two-thirds majority or a referendum", "A local council vote"], 2),
+                    makeMCQ("The relationship between religion and the state may be defined in:", ["Tax law", "The constitution", "Civil codes", "Traffic regulations"], 1),
+                    makeMCQ("What is a main feature of procedural constitutions?", ["Emphasis on social identity", "Promotion of religious law", "Focus on legal structure and human rights protection", "Centralized economic planning"], 2),
+                    makeMCQ("Prescriptive constitutions are often described as:", ["Purely legal documents", "Tools to promote shared national identity and values", "Documents with no ideological content", "Business regulation tools"], 1),
+                    makeMCQ("Which of the following countries has a prescriptive constitution?", ["Canada", "Netherlands", "South Africa", "United States"], 2),
+                    makeMCQ("What part of a constitution usually reflects national ideals and aspirations?", ["Article I", "Conclusion", "Preamble", "Amendment section"], 2),
+                    makeMCQ("In the U.S. Constitution, the power to collect taxes and duties is given to:", ["The President", "Congress", "The Supreme Court", "State governments"], 1),
+                    makeMCQ("The concept of checks and balances is most associated with:", ["Russia", "France", "United States", "China"], 2),
+                    makeMCQ("What purpose does a constitution serve after regime change?", ["Limiting free speech", "Providing temporary law", "Establishing government legitimacy", "Dissolving the courts"], 2),
+                    makeMCQ("What is the purpose of a constituent assembly?", ["To elect a president", "To draft a new constitution", "To enforce taxation", "To approve military laws"], 1),
+                    makeMCQ("In federal systems, power is:", ["Given only to the central government", "Shared between national and sub-national governments", "Concentrated in one branch", "Not defined"], 1),
+                    makeMCQ("According to Albie Sachs, constitutions can be:", ["Technical frameworks only", "Autobiographies of nations", "Economic plans", "Military charters"], 1),
+                    makeMCQ("What is the primary function of the executive branch?", ["Making laws", "Enforcing laws and managing the country", "Reviewing legal decisions", "Voting on bills"], 1),
+                    makeMCQ("Which of the following best describes a nominal executive?", ["Holds absolute power", "Commands the military", "Performs ceremonial roles", "Is elected for life"], 2),
+                    makeMCQ("Which of these is an example of a country with a plural executive?", ["United States", "United Kingdom", "Switzerland", "Saudi Arabia"], 2),
+                    makeMCQ("In which form of executive is power centralized in one person?", ["Parliamentary executive", "Nominal executive", "Singular executive", "Plural executive"], 2),
+                    makeMCQ("What is the French executive system often referred to as?", ["Absolute monarchy", "Federal executive", "Quasi-parliamentary or quasi-presidential", "Tribal system"], 2),
+                    makeMCQ("Which of the following cannot typically be done by a nominal executive?", ["Sign bills into law", "Declare war independently", "Perform ceremonial duties", "Represent the state symbolically"], 1),
+                    makeMCQ("Which role is not typically performed by the executive?", ["Managing foreign affairs", "Appointing judges", "Passing legislation", "Preparing national budgets"], 2)
+                ];
+
+                // split TF into four groups of 17 each (68 total)
+                const psTf1 = psTFQuestions.slice(0, 17);
+                const psTf2 = psTFQuestions.slice(17, 34);
+                const psTf3 = psTFQuestions.slice(34, 51);
+                const psTf4 = psTFQuestions.slice(51, 68);
+
+                // split MCQ into four groups: 15,15,15,14 (59 total)
+                const psMcq1 = psMCQQuestions.slice(0, 15);
+                const psMcq2 = psMCQQuestions.slice(15, 30);
+                const psMcq3 = psMCQQuestions.slice(30, 45);
+                const psMcq4 = psMCQQuestions.slice(45, 59);
+
+                // assign quizzes: exams 1-4 each get 17 TF + specified MCQ counts, exam5 gets all
+                examData.politicalscience.quiz1.questions = [...shuffleQuestionsList(psTf1), ...shuffleQuestionsList(psMcq1)];
+                examData.politicalscience.quiz2.questions = [...shuffleQuestionsList(psTf2), ...shuffleQuestionsList(psMcq2)];
+                examData.politicalscience.quiz3.questions = [...shuffleQuestionsList(psTf3), ...shuffleQuestionsList(psMcq3)];
+                examData.politicalscience.quiz4.questions = [...shuffleQuestionsList(psTf4), ...shuffleQuestionsList(psMcq4)];
+                examData.politicalscience.quiz5.questions = [...shuffleQuestionsList(psTFQuestions), ...shuffleQuestionsList(psMCQQuestions)];
+
+                console.log(`Law of Evidence: ${examData.evidence.quiz1.questions.length} (Exam 1) + ${examData.evidence.quiz2.questions.length} (Exam 2) + ${examData.evidence.quiz3.questions.length} (Exam 3) questions`);
+                console.log(`EU Law: ${examData.eu.quiz1.questions.length} (Exam 1) + ${examData.eu.quiz2.questions.length} (Exam 2) + ${examData.eu.quiz3.questions.length} (Exam 3) questions`);
+                console.log(`Research & Analysis: ${examData.researchanalysis.quiz1.questions.length} (TF1) + ${examData.researchanalysis.quiz2.questions.length} (TF2) + ${examData.researchanalysis.quiz3.questions.length} (TF3) + ${examData.researchanalysis.quiz4.questions.length} (MCQ1) + ${examData.researchanalysis.quiz5.questions.length} (MCQ2) + ${examData.researchanalysis.quiz6.questions.length} (All) questions`);
+                console.log(`Political Science Intro: ${examData.politicalscience.quiz1.questions.length} (Exam1) + ${examData.politicalscience.quiz2.questions.length} (Exam2) + ${examData.politicalscience.quiz3.questions.length} (Exam3) + ${examData.politicalscience.quiz4.questions.length} (Exam4) + ${examData.politicalscience.quiz5.questions.length} (All) questions`);
+            }
+
+            function saveResult(subject, exam, score, totalQuestions) {
+                const results = getStoredResults();
+                const result = {
+                    id: Date.now(),
+                    subject: subject,
+                    exam: exam,
+                    score: score,
+                    total: totalQuestions,
+                    percentage: Math.round((score / totalQuestions) * 100),
+                    date: new Date().toLocaleString()
+                };
+                results.push(result);
+                localStorage.setItem('examResults', JSON.stringify(results));
+                return result;
+            }
+
+            function getStoredResults() {
+                const stored = localStorage.getItem('examResults');
+                return stored ? JSON.parse(stored) : [];
+            }
+
+            function calculateStatistics() {
+                const results = getStoredResults();
+                const stats = {
+                    totalExams: results.length,
+                    averageScore: 0,
+                    bestScore: 0,
+                    subjects: {},
+                    recentResults: results.slice(-10).reverse()
+                };
+                if (results.length > 0) {
+                    const totalScore = results.reduce((sum, r) => sum + r.percentage, 0);
+                    stats.averageScore = Math.round(totalScore / results.length);
+                    stats.bestScore = Math.max(...results.map(r => r.percentage));
+                    results.forEach(result => {
+                        if (!stats.subjects[result.subject]) {
+                            stats.subjects[result.subject] = { count: 0, totalScore: 0, bestScore: 0 };
+                        }
+                        stats.subjects[result.subject].count++;
+                        stats.subjects[result.subject].totalScore += result.percentage;
+                        stats.subjects[result.subject].bestScore = Math.max(stats.subjects[result.subject].bestScore, result.percentage);
+                    });
+                }
+                return stats;
+            }
+
+            function displayStatistics() {
+                const stats = calculateStatistics();
+                statsGrid.innerHTML = `
+                    <div class="stat-card"><div class="stat-value">${stats.totalExams}</div><div class="stat-label">Total Exams</div></div>
+                    <div class="stat-card"><div class="stat-value">${stats.averageScore}%</div><div class="stat-label">Average Score</div></div>
+                    <div class="stat-card"><div class="stat-value">${stats.bestScore}%</div><div class="stat-label">Best Score</div></div>
+                    <div class="stat-card"><div class="stat-value">${Object.keys(stats.subjects).length}</div><div class="stat-label">Subjects</div></div>`;
+
+                historyList.innerHTML = '';
+                if (stats.recentResults.length === 0) {
+                    historyList.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">No exams taken yet</p>';
+                } else {
+                    stats.recentResults.forEach(result => {
+                        const subjectNames = {
+                            evidence: "Law of Evidence",
+                            eu: "European Union Law",
+                            researchanalysis: "مهارات البحث والتحليل",
+                            politicalscience: "مقدمة العلوم السياسيه",
+                        };
+                        const historyItem = document.createElement('div');
+                        historyItem.className = 'history-item';
+                        historyItem.innerHTML = `
+                            <div>
+                                <div class="history-subject">${subjectNames[result.subject] || result.subject} - ${result.exam}</div>
+                                <div class="history-date">${result.date}</div>
+                            </div>
+                            <div class="history-score" style="color: ${result.percentage >= 70 ? '#27AE60' : result.percentage >= 50 ? '#F39C12' : '#E74C3C'}">
+                                ${result.percentage}%
+                            </div>`;
+                        historyList.appendChild(historyItem);
+                    });
+                }
+            }
+
+            function showStats() {
+                document.querySelector('.screen.active').classList.remove('active');
+                statsScreen.classList.add('active');
+                displayStatistics();
+            }
+
+            function clearStatistics() {
+                if (confirm("Are you sure you want to clear all statistics? This action cannot be undone.")) {
+                    localStorage.removeItem('examResults');
+                    displayStatistics();
+                }
+            }
+
+            function showScreen(screenId) {
+                document.querySelector('.screen.active').classList.remove('active');
+                document.getElementById(screenId).classList.add('active');
+
+                // Add/remove login-mode class for styling login screen
+                const mainPlatform = document.getElementById('mainPlatform');
+                if (screenId === 'loginScreen') {
+                    mainPlatform.classList.add('login-mode');
+                    setLoginBackground();
+                } else {
+                    mainPlatform.classList.remove('login-mode');
+                    mainPlatform.style.backgroundImage = 'none';
+                }
+            }
+
+            function setLoginBackground() {
+                const mainPlatform = document.getElementById('mainPlatform');
+                const isMobile = window.matchMedia('(max-width: 768px)').matches;
+                const bgUrl = isMobile ? '1122.jpg' : 'login-bg-full.png';
+                mainPlatform.style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url("${bgUrl}")`;
+            }
+
+            function backToLogin() {
+                showScreen('loginScreen');
+            }
+
+            function handleLogin() {
+                const username = usernameInput.value.trim();
+                if (username.length < 4) {
+                    loginError.style.display = 'block';
+                    return;
+                }
+                currentUser = { username: username };
+                loginError.style.display = 'none';
+                userNameSubject.textContent = currentUser.username;
+                showScreen('subjectScreen');
+                initializeSubjectSelector();
+                playIslamicAudio();
+            }
+
+            function initializeSubjectSelector() {
+                const subjectBtns = subjectSelector.querySelectorAll('.subject-btn');
+                subjectBtns.forEach(btn => {
+                    btn.addEventListener('click', function () {
+                        subjectBtns.forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        currentSubject = this.dataset.subject;
+                    });
+                });
+            }
+
+            function selectSubject() {
+                userNameWelcome.textContent = currentUser.username;
+                const subjectNames = {
+                    evidence: "Law of Evidence",
+                    eu: "European Union Law",
+                    researchanalysis: "مهارات البحث والتحليل",
+                    politicalscience: "مقدمة العلوم السياسيه",
+                };
+                selectedSubjectText.textContent = `Select exam for ${subjectNames[currentSubject]}`;
+                playIslamicAudio();
+                initializeExamSelection();
+                showScreen('welcomeScreen');
+            }
+
+            function initializeExamSelection() {
+                const exams = examData[currentSubject];
+                welcomeQuizSelector.innerHTML = '';
+                Object.keys(exams).forEach((examKey, index) => {
+                    const exam = exams[examKey];
+                    if (exam.questions.length === 0) return;
+                    const examBtn = document.createElement('div');
+                    examBtn.className = `subject-btn ${index === 0 ? 'active' : ''}`;
+                    examBtn.dataset.quiz = examKey;
+                    examBtn.innerHTML = `
+                        <div class="subject-icon"><i class="fas fa-file-alt"></i></div>
+                        <div>${exam.title}</div>
+                        <div style="font-size: 12px; color: var(--accent); margin-top: 5px;">${exam.questions.length} questions</div>`;
+                    examBtn.addEventListener('click', function () {
+                        welcomeQuizSelector.querySelectorAll('.subject-btn').forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        currentQuiz = this.dataset.quiz;
+                        startQuizBtn.innerHTML = '<i class="fas fa-play"></i> Start Selected Exam';
+                        startQuizBtn.className = 'btn';
+                    });
+                    welcomeQuizSelector.appendChild(examBtn);
+                });
+
+                if (currentSubject === 'evidence' || currentSubject === 'eu' || currentSubject === 'politicalscience') {
+                    const testBankBtn = document.createElement('div');
+                    testBankBtn.className = 'subject-btn testbank-evidence-btn';
+
+                    testBankBtn.dataset.quiz = 'testbank';
+                    const testBankColor = '#34495E';
+                    testBankBtn.innerHTML = `
+                        <div class="subject-icon"><i class="fas fa-file-pdf"></i></div>
+                        <div style="color: ${testBankColor}; font-weight: bold;">Test Bank</div>
+                        <div style="font-size: 12px; color: ${testBankColor}; margin-top: 5px;">Direct Download</div>`;
+                    testBankBtn.addEventListener('click', function () {
+                        welcomeQuizSelector.querySelectorAll('.subject-btn').forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        currentQuiz = 'testbank';
+                        startQuizBtn.innerHTML = '<i class="fas fa-download"></i> Download Test Bank (PDF)';
+                        startQuizBtn.className = 'btn btn-testbank-evidence';
+                    });
+                    welcomeQuizSelector.appendChild(testBankBtn);
+                }
+            }
+
+            function backToSubject() {
+                showScreen('subjectScreen');
+            }
+
+            function startQuiz() {
+                if (currentQuiz === 'testbank') {
+                    downloadTestBank();
+                    return;
+                }
+                userName = currentUser.username;
+                userNameSpan.textContent = userName;
+                timerContainer.style.display = 'block';
+                timeUp = false;
+                shuffleQuestions();
+                const questions = getCurrentQuestions();
+                totalTimeLeft = questions.length * 120;
+                startTotalTimer();
+                loadQuestion();
+                showScreen('quizScreen');
+            }
+
+            function downloadTestBank() {
+                let url, filename;
+                if (currentSubject === 'evidence') {
+                    url = EVIDENCE_LAW_TEST_BANK_URL;
+                    filename = 'Evidence-Law-Test-Bank.pdf';
+                } else if (currentSubject === 'eu') {
+                    url = EU_LAW_TEST_BANK_URL;
+                    filename = 'European-Union-Law-Test-Bank.pdf';
+                } else if (currentSubject === 'politicalscience') {
+                    url = POLITICAL_SCIENCE_TEST_BANK_URL;
+                    filename = 'Political-Science-Test-Bank.pdf';
+                } else {
+                    showNotification('No Test Bank available for this subject.', 'error');
+                    return;
+                }
+                try {
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    showNotification('Test Bank download started!', 'success');
+                } catch (error) {
+                    console.error('Download error:', error);
+                    showNotification('Error downloading Test Bank. Please try again.', 'error');
+                }
+            }
+
+            function getCurrentQuestions() {
+                const exams = examData[currentSubject];
+                return shuffledQuestions[currentQuiz] || exams[currentQuiz].questions;
+            }
+
+            function getCurrentExam() {
+                const exams = examData[currentSubject];
+                return exams[currentQuiz];
+            }
+
+            function shuffleQuestions() {
+                const exams = examData[currentSubject];
+                const originalQuestions = exams[currentQuiz].questions;
+
+                // Separate MCQ and T&F questions
+                const mcqQuestions = originalQuestions.filter(q => q.type === 'multiple');
+                const tfQuestions = originalQuestions.filter(q => q.type === 'truefalse');
+
+                // Shuffle each group separately using Fisher-Yates
+                const shuffleFY = (arr) => {
+                    const shuffled = [...arr];
+                    for (let i = shuffled.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+                    }
+                    return shuffled;
+                };
+
+                // Combine: MCQ first, then T&F
+                shuffledQuestions[currentQuiz] = [...shuffleFY(mcqQuestions), ...shuffleFY(tfQuestions)];
+
+                // Shuffle answer options for MCQ
+                shuffledQuestions[currentQuiz].forEach(question => {
+                    if (question.type === "multiple") {
+                        const originalOptions = [...question.options];
+                        const originalCorrectAnswer = question.correctAnswer;
+                        const correctAnswerText = originalOptions[originalCorrectAnswer];
+                        for (let i = originalOptions.length - 1; i > 0; i--) {
+                            const j = Math.floor(Math.random() * (i + 1));
+                            [originalOptions[i], originalOptions[j]] = [originalOptions[j], originalOptions[i]];
+                        }
+                        question.correctAnswer = originalOptions.indexOf(correctAnswerText);
+                        question.options = originalOptions;
+                    }
+                });
+                currentQuestionIndex = 0;
+                userAnswers = {};
+            }
+
+            function startTotalTimer() {
+                updateTotalTimerDisplay();
+                clearInterval(timer);
+                timer = setInterval(function () {
+                    if (timeUp) {
+                        clearInterval(timer);
+                        return;
+                    }
+                    totalTimeLeft--;
+                    updateTotalTimerDisplay();
+                    if (totalTimeLeft <= 0) {
+                        clearInterval(timer);
+                        timeUp = true;
+                        showTimeUpMessage();
+                        setTimeout(() => {
+                            calculateResults();
+                            showResults();
+                        }, 2000);
+                    }
+                }, 1000);
+            }
+
+            function updateTotalTimerDisplay() {
+                const minutes = Math.floor(totalTimeLeft / 60);
+                const seconds = totalTimeLeft % 60;
+                timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                if (totalTimeLeft <= 60) {
+                    timerDisplay.style.color = '#E74C3C';
+                    timerContainer.classList.add('timer-warning');
+                } else if (totalTimeLeft <= 300) {
+                    timerDisplay.style.color = '#F39C12';
+                    timerContainer.classList.remove('timer-warning');
+                } else {
+                    timerDisplay.style.color = '#3498DB';
+                    timerContainer.classList.remove('timer-warning');
+                }
+            }
+
+            function showTimeUpMessage() {
+                const timeUpDiv = document.createElement('div');
+                timeUpDiv.className = 'time-up-message';
+                timeUpDiv.innerHTML = `<h2><i class="fas fa-hourglass-end"></i> Time's Up!</h2><p>The exam has been submitted automatically.</p><p>Evaluating your answers...</p>`;
+                document.body.appendChild(timeUpDiv);
+                setTimeout(() => { document.body.removeChild(timeUpDiv); }, 3000);
+            }
+
+            function loadQuestion() {
+                if (timeUp) return;
+                const exam = getCurrentExam();
+                const questions = getCurrentQuestions();
+                const question = questions[currentQuestionIndex];
+                quizTitle.textContent = exam.title;
+                questionNumber.textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+                progressBar.style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+                const arabicRegex = /[\u0600-\u06FF]/;
+                if (arabicRegex.test(question.text)) {
+                    questionText.classList.add('arabic-text');
+                    questionText.style.textAlign = 'right';
+                    questionText.style.direction = 'rtl';
+                } else {
+                    questionText.classList.remove('arabic-text');
+                    questionText.style.textAlign = 'left';
+                    questionText.style.direction = 'ltr';
+                }
+                questionText.textContent = question.text;
+                optionsContainer.innerHTML = '';
+                question.options.forEach((option, index) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'option';
+                    if (arabicRegex.test(option)) {
+                        optionElement.classList.add('arabic-text');
+                        optionElement.style.textAlign = 'right';
+                        optionElement.style.direction = 'rtl';
+                    }
+                    if (userAnswers[currentQuestionIndex] === index) {
+                        optionElement.classList.add('selected');
+                    }
+                    optionElement.innerHTML = option;
+                    optionElement.addEventListener('click', () => { selectOption(index); });
+                    optionsContainer.appendChild(optionElement);
+                });
+                prevBtn.disabled = currentQuestionIndex === 0;
+                nextBtn.textContent = currentQuestionIndex === questions.length - 1 ? 'Finish Exam' : 'Next';
+                resultsSummary.style.display = 'none';
+            }
+
+            function selectOption(index) {
+                if (timeUp) return;
+                userAnswers[currentQuestionIndex] = index;
+                loadQuestion();
+            }
+
+            function goToPreviousQuestion() {
+                if (timeUp) return;
+                if (currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    loadQuestion();
+                }
+            }
+
+            function goToNextQuestion() {
+                if (timeUp) return;
+                const questions = getCurrentQuestions();
+                if (currentQuestionIndex < questions.length - 1) {
+                    currentQuestionIndex++;
+                    loadQuestion();
+                } else {
+                    clearInterval(timer);
+                    calculateResults();
+                    showResults();
+                }
+            }
+
+            function calculateResults() {
+                const questions = getCurrentQuestions();
+                let correctCount = 0;
+                questions.forEach((question, index) => {
+                    if (userAnswers[index] === question.correctAnswer) {
+                        correctCount++;
+                    }
+                });
+                const percentage = Math.round((correctCount / questions.length) * 100);
+                quizResults[currentQuiz] = { correct: correctCount, total: questions.length, percentage: percentage };
+                const subjectNames = {
+                    evidence: "Law of Evidence",
+                    eu: "European Union Law",
+                    researchanalysis: "مهارات البحث والتحليل",
+                    politicalscience: "مقدمة العلوم السياسيه",
+                };
+                saveResult(subjectNames[currentSubject] || currentSubject, getCurrentExam().title, correctCount, questions.length);
+            }
+
+            function showResults() {
+                const results = quizResults[currentQuiz];
+                const questions = getCurrentQuestions();
+                scoreDisplay.textContent = `${results.percentage}%`;
+                scoreText.textContent = `You answered ${results.correct} out of ${results.total} questions correctly`;
+                correctAnswers.textContent = `Correct Answers: ${results.correct}`;
+                incorrectAnswers.textContent = `Incorrect Answers: ${results.total - results.correct}`;
+                reviewContainer.innerHTML = '<h3 style="color: var(--secondary); margin-bottom: 15px;">Question Review</h3>';
+                questions.forEach((question, index) => {
+                    const isCorrect = userAnswers[index] === question.correctAnswer;
+                    if (!isCorrect) {
+                        const reviewItem = document.createElement('div');
+                        reviewItem.className = `review-item incorrect`;
+                        const userAnswerIndex = userAnswers[index];
+                        const correctAnswerIndex = question.correctAnswer;
+                        const arabicRegex = /[\u0600-\u06FF]/;
+                        if (arabicRegex.test(question.text)) {
+                            reviewItem.classList.add('arabic-text');
+                            reviewItem.style.textAlign = 'right';
+                            reviewItem.style.direction = 'rtl';
+                        }
+                        reviewItem.innerHTML = `
+                            <div class="review-question"><strong>Q:</strong> ${question.text}</div>
+                            <div class="review-answer"><strong>Your Answer:</strong> <span style="color: var(--incorrect);">${userAnswerIndex !== undefined ? question.options[userAnswerIndex] : 'Not answered'}</span></div>
+                            <div class="review-answer"><strong>Correct Answer:</strong> <span style="color: var(--success);">${question.options[correctAnswerIndex]}</span></div>`;
+                        reviewContainer.appendChild(reviewItem);
+                    }
+                });
+                timerContainer.style.display = 'none';
+                resultsSummary.style.display = 'block';
+                let message = "";
+                if (results.percentage >= 90) message = "Excellent! Outstanding performance.";
+                else if (results.percentage >= 70) message = "Very good! Excellent performance.";
+                else if (results.percentage >= 50) message = "Pass! You can improve.";
+                else message = "Needs improvement. Try again.";
+                setTimeout(() => { alert(`Congratulations ${userName}!\n\n${message}\nYour score: ${results.percentage}%`); }, 500);
+            }
+
+            function backToQuizzes() {
+                showScreen('welcomeScreen');
+            }
+
+            function showNotification(message, type = 'info') {
+                const oldNotifications = document.querySelectorAll('.notification');
+                oldNotifications.forEach(n => n.remove());
+                const notification = document.createElement('div');
+                notification.className = 'notification';
+                notification.style.background = type === 'success' ? 'linear-gradient(135deg, #27AE60, #219653)' :
+                    type === 'error' ? 'linear-gradient(135deg, #E74C3C, #C0392B)' :
+                        'linear-gradient(135deg, var(--primary), var(--accent))';
+                notification.innerHTML = `
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-triangle' : 'fa-info-circle'}"></i>
+                    <div><strong>${message}</strong></div>
+                    <button onclick="this.parentElement.remove()" style="background: none; border: none; color: white; cursor: pointer; margin-left: 10px;">
+                        <i class="fas fa-times"></i>
+                    </button>`;
+                document.body.appendChild(notification);
+                setTimeout(() => { if (notification.parentElement) notification.remove(); }, 5000);
+            }
+
+            async function initializeApp() {
+                await loadAllQuestions();
+
+                // Set background image for login screen
+                const mainPlatform = document.getElementById('mainPlatform');
+                mainPlatform.classList.add('login-mode');
+                setLoginBackground();
+
+                window.addEventListener('resize', () => {
+                    if (mainPlatform.classList.contains('login-mode')) setLoginBackground();
+                });
+
+                loginBtn.addEventListener('click', handleLogin);
+                selectSubjectBtn.addEventListener('click', selectSubject);
+                startQuizBtn.addEventListener('click', startQuiz);
+                backToQuizzesBtn.addEventListener('click', backToQuizzes);
+                backToSubjectBtn.addEventListener('click', backToSubject);
+                prevBtn.addEventListener('click', goToPreviousQuestion);
+                nextBtn.addEventListener('click', goToNextQuestion);
+                viewStatsBtn.addEventListener('click', showStats);
+                viewStatsFromResultsBtn.addEventListener('click', showStats);
+                backToLoginBtn.addEventListener('click', backToLogin);
+                backToLoginFromStatsBtn.addEventListener('click', backToLogin);
+                clearStatsBtn.addEventListener('click', clearStatistics);
+                document.getElementById('themeSwitcher').addEventListener('click', toggleTheme);
+                usernameInput.addEventListener('keypress', function (e) {
+                    if (e.key === 'Enter') handleLogin();
+                });
+                const floatingElements = document.querySelectorAll('.floating-element');
+                floatingElements.forEach(el => { el.style.animationDuration = `${15 + Math.random() * 10}s`; });
+                const loginIcon = document.querySelector('.login-icon i');
+                if (loginIcon) {
+                    setInterval(() => {
+                        loginIcon.style.transform = 'rotate(5deg)';
+                        setTimeout(() => { loginIcon.style.transform = 'rotate(-5deg)'; }, 500);
+                    }, 1000);
+                }
+            }
+
+            initializeApp();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initTheme();
+            initializePlatform();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,543 @@
+# مقدمة العلوم السياسيه
+
+True or False Questions
+Politics can happen in the workplace.
+Answer: True
+Politics is the ongoing competition between people, usually in groups, to shape policy in their favor.
+Answer: True
+Aristotle said it first and perhaps best: "Man is by nature a political animal."
+Answer: True
+From the beginning of social life, mankind has lived under some form of authority.
+Answer: True
+The advantage of the biological approach is its simplicity.
+Answer: True
+Psychological explanations of politics and obedience are not allied with biological theories.
+Answer: False
+Politics can happen in many more places.
+Answer: True
+According to the cultural approach, all human behavior is learned, bad behavior can be unlearned and society improved.
+Answer: True
+Politics may seek to guide policy indirectly by shaping the beliefs and values of members of their society.
+Answer: True
+An ideology is a set of ideas and beliefs aimed at improving society.
+Answer: True
+Barack Obama supported modern Liberalism.
+Answer: True
+Adam Smith argued that a nation's prosperity depends on production, not on the amount of gold and silver it has.
+Answer: True
+The disadvantage of the biological approach is its simplicity.
+Answer: False
+The ideas of Edmund Burke (1729-1797) are often called "classic conservatism."
+Answer: True
+Niccolò Machiavelli was the first to use the term "state" in political science.
+Answer: True
+In medieval Europe, the modern concept of the state was fully developed.
+Answer: False
+Government and state are exactly the same thing.
+Answer: False
+The absence of any one element (population, territory, sovereignty, government) destroys the state.
+Answer: True
+A society is more comprehensive and inclusive than a state.
+Answer: True
+In a liberal democracy, the instruments of state power like the police and military have grown weaker.
+Answer: False
+A nation is based on physical and political unity, while a state is based on psychological and cultural unity.
+Answer: False
+A country having a flag and UN seat is enough to prove it's an effective state.
+Answer: False
+Effective states are usually democratic and collect high taxes.
+Answer: True
+In weak states, crime often overlaps with politics.
+Answer: True
+Failed states are defined by strong institutions and high law enforcement.
+Answer: False
+Somalia is an example of a failed state.
+Answer: True
+Unitary states allow significant autonomy to their local governments.
+Answer: False
+In a federal system, first-order divisions (like U.S. states) cannot be erased by the central government.
+Answer: True
+France is an example of a federal system.
+Answer: False
+One reason for forming a federal system is to ensure national security.
+Answer: True
+In federal systems, education is usually controlled by the central government.
+Answer: False
+One disadvantage of federal systems is inconsistency in laws between regions.
+Answer: True
+The United States has a unitary system where all laws are the same across states.
+Answer: False
+A federal system can protect minority interests in diverse societies.
+Answer: True
+In a unitary system, education policies can be controlled entirely by the central government.
+Answer: True
+A unitary system provides more consistent national policies and laws.
+Answer: True
+In a federal system, the central government makes all decisions for local regions.
+Answer: False
+In a unitary system, local governments often have limited power.
+Answer: True
+A key advantage of federalism is encouraging political participation at multiple levels.
+Answer: True
+Federal systems are always faster in decision-making than unitary systems.
+Answer: False
+A constitution is considered higher law that can be changed by an ordinary legislative act.
+Answer: False
+All constitutions around the world follow a single universal definition.
+Answer: False
+One function of a constitution is to define the boundaries of the political community.
+Answer: True
+Constitutions typically include fundamental rights of citizens.
+Answer: True
+Most constitutions ignore the identity and values of a nation.
+Answer: False
+All constitutions are easily changed by a simple majority vote.
+Answer: False
+A federal constitution may divide powers between central and regional governments.
+Answer: True
+Constitutions never mention religion or the relationship between religion and state.
+Answer: False
+A procedural constitution emphasizes national identity and shared societal goals.
+Answer: False
+A prescriptive constitution includes ideological content and social aspirations.
+Answer: True
+The Canadian constitution is an example of a procedural constitution.
+Answer: True
+Constitutions always have clear legal force in their preambles.
+Answer: False
+The U.S. Constitution uses a strict checks and balances system among branches of government.
+Answer: True
+Most constitutions globally apply checks and balances like the U.S. Constitution.
+Answer: False
+A constitution can help justify the legitimacy of a government, especially after a regime change.
+Answer: True
+Constitutions never outline the division of power between national and regional governments.
+Answer: False
+In prescriptive constitutions, there is an attempt to impose broad consensus on social goals.
+Answer: True
+Russia's 1993 constitution gives the parliament more power than the president.
+Answer: False
+The executive is responsible for making laws and running elections.
+Answer: False
+A nominal executive performs ceremonial duties without real power.
+Answer: True
+The U.S. President is an example of a singular real executive.
+Answer: True
+Switzerland has a plural executive where power is shared by a group.
+Answer: True
+A colonial executive operates under the authority of the national legislature.
+Answer: False
+In totalitarian states, executives can be removed by the people easily.
+Answer: False
+The executive has both domestic and foreign responsibilities.
+Answer: True
+Preparing the budget is a function of the judiciary.
+Answer: False
+
+Multiple Choice Questions
+1 - Free competition encourages innovation and lowers prices, while government restrictions create inefficiencies according to:
+A) Classical Liberalism
+B) Modern Liberalism
+C) Conservatism
+D) Modern Conservatism
+Answer: A) Classical Liberalism
+
+2 - Which ideology believes that markets are always fair and self-correcting and that government regulations should be reduced?
+A) Classical Liberalism
+B) Modern Liberalism
+C) Conservatism
+D) Modern Conservatism
+Answer: D) Modern Conservatism
+
+3 - Which ideology allows government intervention to protect workers and the economy?
+A) Classical Liberalism
+B) Modern Liberalism
+C) Conservatism
+D) Modern Conservatism
+Answer: B) Modern Liberalism
+
+4 - Humans array themselves into ranks of leaders and followers, like all herd animals, in which theory?
+A) Biological
+B) Psychological
+C) Cultural
+D) Rational
+Answer: A) Biological
+
+5 - People know what they want most of the time, and they have good reasons for doing what they do in which theory?
+A) Irrational
+B) Psychological
+C) Cultural
+D) Rational
+Answer: D) Rational
+
+6 - A more moderate form of socialism is called:
+A) Conservatism
+B) Modern Conservatism
+C) Social Democracy
+D) Socialism
+Answer: C) Social Democracy
+
+7 - The most famous socialist thinker was:
+A) Karl Marx
+B) Barack Obama
+C) Adam Smith
+D) Franklin D. Roosevelt
+Answer: A) Karl Marx
+
+8 - Who was the first to use the term "state" in the field of political science?
+A) Plato
+B) Aristotle
+C) Niccolò Machiavelli
+D) John Locke
+Answer: C) Niccolò Machiavelli
+
+9 - Which of the following is not one of the four essential elements of a state?
+A) Territory
+B) Population
+C) Culture
+D) Sovereignty
+Answer: C) Culture
+
+10 - What distinguishes a state from a society?
+A) The state is less organized
+B) The state lacks sovereignty
+C) The state has legal authority and sovereignty
+D) The society has a formal government
+Answer: C) The state has legal authority and sovereignty
+
+11 - Which element expresses the collective will of the population in a state?
+A) Police
+B) Nation
+C) Government
+D) Culture
+Answer: C) Government
+
+12 - What is the main difference between a nation and a state?
+A) A state is natural, a nation is artificial
+B) A nation is psychological and cultural; a state is political and physical
+C) A nation is more powerful than a state
+D) A state doesn’t need people
+Answer: B) A nation is psychological and cultural; a state is political and physical
+
+13 - What happens if any one of the four elements of a state is missing?
+A) The state still exists
+B) It becomes a nation
+C) The state is nullified
+D) It becomes a society
+Answer: C) The state is nullified
+
+14 - According to the legalistic view, what defines a state?
+A) Economic power
+B) Moral superiority
+C) Law-making authority
+D) Religious influence
+Answer: C) Law-making authority
+
+15 - What is the correct order of the four basic elements of a state?
+A) Government, Culture, Sovereignty, Population
+B) Population, Territory, Sovereignty, Government
+C) Police, Courts, President, Land
+D) Religion, Land, People, Language
+Answer: B) Population, Territory, Sovereignty, Government
+
+16 - Which of the following is an example of an effective state?
+A) Somalia
+B) Japan
+C) Nigeria
+D) Libya
+Answer: B) Japan
+
+17 - What is a common feature of weak states?
+A) Strong law enforcement
+B) Stable democracy
+C) Overlap between politics and crime
+D) High taxation
+Answer: C) Overlap between politics and crime
+
+18 - What describes a failed state?
+A) High GDP
+B) Functional public services
+C) Presence of militias and no real government
+D) Organized elections
+Answer: C) Presence of militias and no real government
+
+19 - In a unitary system, authority is:
+A) Decentralized among local governments
+B) Shared equally with regions
+C) Concentrated in the capital
+D) Given to private corporations
+Answer: C) Concentrated in the capital
+
+20 - Which of the following is a pro of unitary systems?
+A) Guaranteed local autonomy
+B) Uniform taxation and planning
+C) Fast-growing regional economies
+D) Local control over defense policy
+Answer: B) Uniform taxation and planning
+
+21 - What makes federalism attractive for large or diverse countries?
+A) It removes national government powers
+B) It eliminates the need for elections
+C) It protects local languages and cultures
+D) It discourages unity
+Answer: C) It protects local languages and cultures
+
+22 - Which of the following powers is typically handled by the central government in a federal system?
+A) Police
+B) Education
+C) Monetary policy
+D) Highways
+Answer: C) Monetary policy
+
+23 - Why might a country choose a federal system?
+A) To simplify laws for small populations
+B) To reduce diversity
+C) To balance power between central and local governments
+D) To remove state identities
+Answer: C) To balance power between central and local governments
+
+24 - Which of the following countries is typically seen as federal?
+A) Sweden
+B) Brazil
+C) Japan
+D) France
+Answer: B) Brazil
+
+25 - What can be a disadvantage of excessive centralization in unitary systems?
+A) Strong economic planning
+B) Lack of national unity
+C) Political alienation at the local level
+D) Rapid local development
+Answer: C) Political alienation at the local level
+
+26 - Which of the following is an advantage of a unitary system?
+A) Greater local autonomy
+B) Uniform national laws
+C) Rapid regional reforms
+D) Multilevel political participation
+Answer: B) Uniform national laws
+
+27 - A disadvantage of the unitary system is:
+A) Strong central leadership
+B) More public involvement
+C) Ignoring local needs
+D) Efficient planning
+Answer: C) Ignoring local needs
+
+28 - Which country is described as a classic federal system?
+A) France
+B) Japan
+C) United States
+D) China
+Answer: C) United States
+
+29 - In the United States, which of the following is typically decided at the state level?
+A) Military defense
+B) Foreign policy
+C) Education policies
+D) Currency design
+Answer: C) Education policies
+
+30 - Which of the following is a pro of federalism?
+A) Faster decision-making
+B) Complete national uniformity
+C) Encourages regional participation
+D) Centralized education
+Answer: C) Encourages regional participation
+
+31 - What is a common challenge in federal systems?
+A) Weak regional identities
+B) Limited diversity
+C) Conflicts between central and regional governments
+D) One-man rule
+Answer: C) Conflicts between central and regional governments
+
+32 - In a unitary system, who usually controls education standards?
+A) Local school districts
+B) Private companies
+C) National government
+D) International agencies
+Answer: C) National government
+
+33 - Which of the following is an example of decentralization in a federal system?
+A) The capital decides all policies
+B) States have no say in education
+C) States can create their own criminal laws
+D) Central government runs all schools
+Answer: C) States can create their own criminal laws
+
+34 - One of the advantages of federalism in diverse societies is:
+A) Enforcing one language
+B) Equal tax rates everywhere
+C) Respect for local cultures and identities
+D) One law for all states
+Answer: C) Respect for local cultures and identities
+
+35 - Which of the following best describes France’s political system?
+A) A federal republic
+B) A constitutional monarchy
+C) A unitary republic
+D) A tribal confederation
+Answer: C) A unitary republic
+
+36 - What is one of the key features of a constitution?
+A) It is easily changed by any law
+B) It applies only to political leaders
+C) It defines the basic structure of government
+D) It avoids dealing with citizen rights
+Answer: C) It defines the basic structure of government
+
+37 - Which of the following is not typically included in a constitution?
+A) National anthem
+B) Price of goods
+C) Citizens’ rights
+D) Government structure
+Answer: B) Price of goods
+
+38 - A constitution that divides powers between different levels of government is:
+A) Unitary
+B) Absolute
+C) Federal
+D) Traditional
+Answer: C) Federal
+
+39 - Which right is fundamental in most democratic constitutions?
+A) Right to luxury goods
+B) Freedom of thought and speech
+C) Right to rule
+D) Right to unlimited wealth
+Answer: B) Freedom of thought and speech
+
+40 - What do constitutional preambles usually include?
+A) Recipes
+B) Shared national values
+C) Tax calculations
+D) Lists of political parties
+Answer: B) Shared national values
+
+41 - What mechanism is commonly used to change a constitution?
+A) A normal executive order
+B) A social media poll
+C) A two-thirds majority or a referendum
+D) A local council vote
+Answer: C) A two-thirds majority or a referendum
+
+42 - The relationship between religion and the state may be defined in:
+A) Tax law
+B) The constitution
+C) Civil codes
+D) Traffic regulations
+Answer: B) The constitution
+
+43 - What is a main feature of procedural constitutions?
+A) Emphasis on social identity
+B) Promotion of religious law
+C) Focus on legal structure and human rights protection
+D) Centralized economic planning
+Answer: C) Focus on legal structure and human rights protection
+
+44 - Prescriptive constitutions are often described as:
+A) Purely legal documents
+B) Tools to promote shared national identity and values
+C) Documents with no ideological content
+D) Business regulation tools
+Answer: B) Tools to promote shared national identity and values
+
+45 - Which of the following countries has a prescriptive constitution?
+A) Canada
+B) Netherlands
+C) South Africa
+D) United States
+Answer: C) South Africa
+
+46 - What part of a constitution usually reflects national ideals and aspirations?
+A) Article I
+B) Conclusion
+C) Preamble
+D) Amendment section
+Answer: C) Preamble
+
+47 - In the U.S. Constitution, the power to collect taxes and duties is given to:
+A) The President
+B) Congress
+C) The Supreme Court
+D) State governments
+Answer: B) Congress
+
+48 - The concept of checks and balances is most associated with:
+A) Russia
+B) France
+C) United States
+D) China
+Answer: C) United States
+
+49 - What purpose does a constitution serve after regime change?
+A) Limiting free speech
+B) Providing temporary law
+C) Establishing government legitimacy
+D) Dissolving the courts
+Answer: C) Establishing government legitimacy
+
+50 - What is the purpose of a constituent assembly?
+A) To elect a president
+B) To draft a new constitution
+C) To enforce taxation
+D) To approve military laws
+Answer: B) To draft a new constitution
+
+51 - In federal systems, power is:
+A) Given only to the central government
+B) Shared between national and sub-national governments
+C) Concentrated in one branch
+D) Not defined
+Answer: B) Shared between national and sub-national governments
+
+52 - According to Albie Sachs, constitutions can be:
+A) Technical frameworks only
+B) Autobiographies of nations
+C) Economic plans
+D) Military charters
+Answer: B) Autobiographies of nations
+
+53 - What is the primary function of the executive branch?
+A) Making laws
+B) Enforcing laws and managing the country
+C) Reviewing legal decisions
+D) Voting on bills
+Answer: B) Enforcing laws and managing the country
+
+54 - Which of the following best describes a nominal executive?
+A) Holds absolute power
+B) Commands the military
+C) Performs ceremonial roles
+D) Is elected for life
+Answer: C) Performs ceremonial roles
+
+55 - Which of these is an example of a country with a plural executive?
+A) United States
+B) United Kingdom
+C) Switzerland
+D) Saudi Arabia
+Answer: C) Switzerland
+
+56 - In which form of executive is power centralized in one person?
+A) Parliamentary executive
+B) Nominal executive
+C) Singular executive
+D) Plural executive
+Answer: C) Singular executive
+
+57 - Which of the following cannot typically be done by a nominal executive?
+A) Sign bills into law
+B) Declare war independently
+C) Perform ceremonial duties
+D) Represent the state symbolically
+Answer: B) Declare war independently
+
+58 - Which role is not typically performed by the executive?
+A) Managing foreign affairs
+B) Appointing judges
+C) Passing legislation
+D) Preparing national budgets
+Answer: C) Passing legislation
+
